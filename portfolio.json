@@ -391,7 +391,8 @@
         ]
       ],
       "status": "Working demo",
-      "status_note": "Tested end to end on SQL Server 2022 in a container standing in for an on-premises server; the HRIS and payroll APIs are mocks"
+      "status_note": "Tested end to end on SQL Server 2022 in a container standing in for an on-premises server; the HRIS and payroll APIs are mocks",
+      "site": false
     },
     {
       "repo": "claude-code-delivery-template",

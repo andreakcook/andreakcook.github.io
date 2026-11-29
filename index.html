@@ -41,9 +41,9 @@
       <p class="lede">Data foundations and AI tools for growing businesses and nonprofits, built on the platforms a team already runs, so the people doing the work keep doing what they do best.</p>
       <ul class="facts" aria-label="At a glance">
 <!-- gen:facts -->
-<li><b>8</b><span>Working repos</span></li>
-<li><b>4</b><span>Live demos</span></li>
-<li><b>263</b><span>Automated tests</span></li>
+<li><b>7</b><span>Working repos</span></li>
+<li><b>3</b><span>Live demos</span></li>
+<li><b>198</b><span>Automated tests</span></li>
 <!-- /gen:facts -->
       </ul>
     </div>
@@ -55,7 +55,7 @@
       <ol>
 <!-- gen:seatmap -->
 <li><a href="#lane-direction"><span class="n">01</span><span class="t">Setting direction</span><span class="c">2 repos</span></a></li>
-<li><a href="#lane-data"><span class="n">02</span><span class="t">Getting data ready</span><span class="c">5 repos</span></a></li>
+<li><a href="#lane-data"><span class="n">02</span><span class="t">Getting data ready</span><span class="c">4 repos</span></a></li>
 <li><a href="#lane-tools"><span class="n">03</span><span class="t">Building and running the tools</span><span class="c">1 repo</span></a></li>
 <li><a href="#lane-staff"><span class="n">04</span><span class="t">Getting staff to use them</span><span class="c">Coming next</span></a></li>
 <!-- /gen:seatmap -->
@@ -96,7 +96,7 @@
 <div class="filters" role="group" aria-label="Filter the builds">
   <div class="row"><span class="label">Show</span><button type="button" class="chip" data-filter="pinned" data-value="yes" aria-pressed="false">Pinned</button><button type="button" class="chip" data-filter="demo" data-value="yes" aria-pressed="false">Live demo</button></div>
   <div class="row"><span class="label">Stack</span><button type="button" class="chip" data-filter="stack" data-value="salesforce" aria-pressed="false">Salesforce</button><button type="button" class="chip" data-filter="stack" data-value="microsoft" aria-pressed="false">Microsoft</button><button type="button" class="chip" data-filter="stack" data-value="claude-and-mcp" aria-pressed="false">Claude and MCP</button><button type="button" class="chip" data-filter="stack" data-value="python" aria-pressed="false">Python</button></div>
-  <div class="row"><span class="label">Sector</span><button type="button" class="chip" data-filter="sector" data-value="consulting" aria-pressed="false">Consulting</button><button type="button" class="chip" data-filter="sector" data-value="finance-operations" aria-pressed="false">Finance operations</button><button type="button" class="chip" data-filter="sector" data-value="fundraising" aria-pressed="false">Fundraising</button><button type="button" class="chip" data-filter="sector" data-value="growing-businesses" aria-pressed="false">Growing businesses</button><button type="button" class="chip" data-filter="sector" data-value="hr-operations" aria-pressed="false">HR operations</button><button type="button" class="chip" data-filter="sector" data-value="healthcare-and-clinics" aria-pressed="false">Healthcare and clinics</button><button type="button" class="chip" data-filter="sector" data-value="membership" aria-pressed="false">Membership</button><button type="button" class="chip" data-filter="sector" data-value="multi-site-employers" aria-pressed="false">Multi-site employers</button><button type="button" class="chip" data-filter="sector" data-value="nonprofit" aria-pressed="false">Nonprofit</button><button type="button" class="chip" data-filter="sector" data-value="recreation-and-sports" aria-pressed="false">Recreation and sports</button></div>
+  <div class="row"><span class="label">Sector</span><button type="button" class="chip" data-filter="sector" data-value="consulting" aria-pressed="false">Consulting</button><button type="button" class="chip" data-filter="sector" data-value="finance-operations" aria-pressed="false">Finance operations</button><button type="button" class="chip" data-filter="sector" data-value="fundraising" aria-pressed="false">Fundraising</button><button type="button" class="chip" data-filter="sector" data-value="growing-businesses" aria-pressed="false">Growing businesses</button><button type="button" class="chip" data-filter="sector" data-value="membership" aria-pressed="false">Membership</button><button type="button" class="chip" data-filter="sector" data-value="nonprofit" aria-pressed="false">Nonprofit</button></div>
   <p class="count" aria-live="polite"></p>
 </div>
 <!-- /gen:filters -->
@@ -195,18 +195,6 @@
     <div class="links"><a class="btn" href="https://github.com/andreakcook/member-donor-pulse">View the code</a></div>
   </div>
 </article>
-<article id="card-workforce-cost-to-ledger" class="card" data-stack="microsoft" data-sector="finance-operations healthcare-and-clinics hr-operations multi-site-employers nonprofit recreation-and-sports" data-pinned="no" data-demo="yes">
-  <div class="body">
-    <div class="over"><span class="repo">workforce-cost-to-ledger</span></div>
-    <h4>Workforce Cost to Ledger</h4>
-    <span class="k">The question</span><p class="q">What does our workforce actually cost by department and location, and does payroll match the ledger?</p>
-    <span class="k">What it shows</span><p class="what">A C# service pulls an HRIS and a payroll provider&#x27;s APIs (OAuth 2.0, retries, run log) into an on-premises SQL Server with the finance ledger. T-SQL places every dollar on a department and location, ties payroll to the ledger to the cent, and flags HRIS and payroll gaps with an owner. PowerShell backs it up, proves the backup by restoring it, and reports its health each morning.</p>
-    <dl class="facts"><dt>Status</dt><dd><strong>Working demo</strong>. Tested end to end on SQL Server 2022 in a container standing in for an on-premises server; the HRIS and payroll APIs are mocks</dd><dt>Built with</dt><dd>C#, SQL Server, T-SQL, PowerShell</dd><dt>Evidence</dt><dd>65 automated tests</dd></dl>
-    <a class="shot" href="assets/img/vis-workforce-cost-to-ledger-01-wins.png"><span class="label">Exhibit 1</span><strong>What is working: people, pay and the ledger in step</strong><img src="assets/img/vis-workforce-cost-to-ledger-01-wins.png" loading="lazy" alt="Workforce Cost to Ledger: What is working: people, pay and the ledger in step."><span class="src">Source: screenshot from the repo</span></a>
-    <a class="shot" href="assets/img/vis-workforce-cost-to-ledger-04-payroll-to-ledger.png"><span class="label">Exhibit 2</span><strong>Payroll against the ledger, and each gap with an owner</strong><img src="assets/img/vis-workforce-cost-to-ledger-04-payroll-to-ledger.png" loading="lazy" alt="Workforce Cost to Ledger: Payroll against the ledger, and each gap with an owner."><span class="src">Source: screenshot from the repo</span></a>
-    <div class="links"><a class="btn live" href="https://andreakcook.github.io/workforce-cost-to-ledger/view/index.html">Workforce view from a real run (static snapshot)</a><a class="btn" href="https://github.com/andreakcook/workforce-cost-to-ledger">View the code</a></div>
-  </div>
-</article>
   </div>
 </div>
 
@@ -290,7 +278,7 @@
     <h2 class="label" id="stack-title"><span class="dot" aria-hidden="true"></span>Stack</h2>
     <ul>
 <!-- gen:stack -->
-<li>Python</li><li>Node</li><li>MCP</li><li>Claude</li><li>Salesforce</li><li>Apex</li><li>Flow</li><li>Power BI</li><li>Azure SQL Database</li><li>T-SQL</li><li>C#</li><li>SQL Server</li><li>PowerShell</li><li>Power Query</li><li>DAX</li><li>SharePoint</li>
+<li>Python</li><li>Node</li><li>MCP</li><li>Claude</li><li>Salesforce</li><li>Apex</li><li>Flow</li><li>Power BI</li><li>Azure SQL Database</li><li>T-SQL</li><li>Power Query</li><li>DAX</li><li>SharePoint</li>
 <!-- /gen:stack -->
     </ul>
   </div>
