@@ -1,0 +1,5 @@
+# GitHub Pages (Jekyll) already skips folders that start with an underscore.
+# Listed here so the intent is explicit.
+exclude:
+  - _preview
+  - README.md

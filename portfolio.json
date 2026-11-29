@@ -1,0 +1,1093 @@
+{
+  "owner": "andreakcook",
+  "lanes": [
+    {
+      "id": "direction",
+      "n": "01",
+      "title": "Setting direction",
+      "blurb": "Deciding what to buy, what to build and what to keep, before anything gets built."
+    },
+    {
+      "id": "data",
+      "n": "02",
+      "title": "Getting data ready",
+      "blurb": "Getting records into one shape people can trust, without replacing the systems that hold them."
+    },
+    {
+      "id": "tools",
+      "n": "03",
+      "title": "Building and running the tools",
+      "blurb": "Tools that live inside the platforms a team already has, with a person's judgment at every step that matters."
+    },
+    {
+      "id": "staff",
+      "n": "04",
+      "title": "Getting staff to use them",
+      "blurb": "Guides, practice and habits, so a new tool becomes part of the day instead of one more login.",
+      "next": "<code>staff-enablement-kit</code> Short guides and practice runs that help staff pick up a new tool with confidence."
+    }
+  ],
+  "repos": [
+    {
+      "repo": "ai-ops-platform-architecture",
+      "title": "AI Ops Platform Architecture",
+      "lane": "direction",
+      "question": "How can AI assistants work in your business records and still leave a trail a person can read?",
+      "what": "The design of an AI operations platform on Microsoft 365: assistants and people share the same records, every write goes through one tool layer, and an activity log shows who changed what and why. Design decisions are written down, with a runnable model of the tool layer's rules.",
+      "stack": [
+        "Python"
+      ],
+      "sector": [
+        "Growing businesses",
+        "Nonprofit"
+      ],
+      "topics": [
+        "solution-architecture",
+        "ai-agents",
+        "audit-trail",
+        "azure",
+        "microsoft-graph",
+        "sharepoint",
+        "mcp",
+        "python"
+      ],
+      "tests": 17,
+      "demo": null,
+      "visuals": [
+        [
+          "01-activity-log.png",
+          "Activity log: who changed what, through which assistant"
+        ],
+        [
+          "loop.png",
+          "How it works"
+        ],
+        [
+          "02-task-board.png",
+          "Task board, recurring client work by status",
+          "from a prototype, sample data"
+        ]
+      ],
+      "stack_label": "Python, modeling an Azure + Microsoft Graph design",
+      "models": [
+        "Azure",
+        "Entra ID",
+        "Microsoft Graph",
+        "SharePoint",
+        "MCP"
+      ],
+      "status": "Reference design",
+      "status_note": "A working model of the tool layer's rules; the web app, sign-in and MCP server are described, not included",
+      "pin": 2
+    },
+    {
+      "repo": "audited-mcp-connector",
+      "title": "Audited MCP Connector",
+      "lane": "tools",
+      "question": "How do you let an AI agent post to the books without trusting it blindly?",
+      "what": "A Node MCP server that gives Claude read access to an accounting API and a guarded way to write. Every write is a preview, a person's yes, a balance re-check and an audit log line that names who approved it. Tested against an accounting sandbox API.",
+      "stack": [
+        "Node",
+        "MCP",
+        "Claude"
+      ],
+      "sector": [
+        "Finance operations"
+      ],
+      "topics": [
+        "ai-agents",
+        "human-in-the-loop",
+        "audit-trail",
+        "mcp",
+        "claude",
+        "nodejs",
+        "finance-operations"
+      ],
+      "tests": 12,
+      "demo": null,
+      "visuals": [
+        [
+          "01-write-guards.png",
+          "Twelve write guards, all passing"
+        ],
+        [
+          "loop.png",
+          "How it works"
+        ]
+      ],
+      "status": "Working demo",
+      "status_note": "Tested against an accounting sandbox; adapted from a connector in daily use on live books",
+      "pin": 6
+    },
+    {
+      "repo": "discovery-to-scope",
+      "title": "Discovery to Scope",
+      "lane": "direction",
+      "question": "How do we get from a good discovery conversation to a scope and estimate both sides trust, fast and consistently?",
+      "what": "A guided discovery flow in Salesforce opens with the client's question, then Claude proposes requirements, a fit call on each and estimate lines. Every proposal lands as a draft a person reviews and approves before it reaches the statement of work.",
+      "stack": [
+        "Salesforce",
+        "Apex",
+        "Flow",
+        "Claude"
+      ],
+      "sector": [
+        "Consulting"
+      ],
+      "topics": [
+        "solution-design",
+        "requirements",
+        "scoping",
+        "salesforce",
+        "apex",
+        "claude",
+        "structured-outputs",
+        "consulting"
+      ],
+      "tests": 11,
+      "demo": "docs/sample-sow.html",
+      "demo_label": "Sample statement of work",
+      "org_tests": true,
+      "visuals": [
+        [
+          "01-sample-sow.png",
+          "Statement of work drafted from discovery"
+        ],
+        [
+          "loop.png",
+          "How it works"
+        ]
+      ],
+      "status": "Working demo",
+      "status_note": "Deployed to a Salesforce Developer Edition org; live Claude mode not yet run",
+      "pin": 5,
+      "also": [
+        {
+          "repo": "discovery-to-scope-power-platform",
+          "label": "Microsoft Power Platform version"
+        }
+      ]
+    },
+    {
+      "repo": "discovery-to-scope-power-platform",
+      "title": "Discovery to Scope on Power Platform",
+      "lane": "direction",
+      "question": "How do we get from a good discovery conversation to a scope and estimate both sides trust? The same question, answered on Microsoft Power Platform.",
+      "what": "The Discovery to Scope design rebuilt on Dataverse, a model-driven app, cloud flows and Dataverse plug-ins, with Claude reached through Microsoft Foundry. The same five guardrails are enforced in code on every save, and the same Riverbend conversation reaches the same 416 approved hours.",
+      "stack": [
+        "Power Platform",
+        "Dataverse",
+        "Power Automate",
+        "Azure",
+        "C#",
+        "Claude"
+      ],
+      "sector": [
+        "Consulting"
+      ],
+      "topics": [
+        "solution-design",
+        "requirements",
+        "scoping",
+        "power-platform",
+        "dataverse",
+        "power-automate",
+        "azure-functions",
+        "microsoft-foundry",
+        "claude",
+        "structured-outputs",
+        "csharp",
+        "consulting"
+      ],
+      "tests": 113,
+      "demo": "docs/sample-sow.html",
+      "demo_label": "Sample statement of work",
+      "visuals": [
+        [
+          "01-sample-sow.png",
+          "Statement of work drafted from discovery"
+        ]
+      ],
+      "status": "Working demo",
+      "status_note": "Rules built and tested; solution packs but is not yet imported into an environment",
+      "site": false
+    },
+    {
+      "repo": "nonprofit-systems-integration",
+      "title": "Nonprofit Systems Integration",
+      "lane": "data",
+      "question": "Can leaders see members and donors as one person, across systems that don't talk?",
+      "what": "Membership, fundraising and program systems stay where they are. A thin layer maps each into one standard shape and matches members to donors by email, then name, with a confidence score a person can review. It works from CSV and SQL exports before any API approval arrives.",
+      "stack": [
+        "Python",
+        "SQL",
+        "Power BI"
+      ],
+      "sector": [
+        "Nonprofit",
+        "Membership",
+        "Fundraising"
+      ],
+      "topics": [
+        "systems-integration",
+        "identity-resolution",
+        "data-foundation",
+        "python",
+        "sql",
+        "power-bi",
+        "nonprofit",
+        "fundraising"
+      ],
+      "tests": 320,
+      "demo": "sample-reports/report-hidden-member-donors.html",
+      "demo_label": "Hidden member-donors finding",
+      "visuals": [
+        [
+          "01-hidden-member-donors.png",
+          "Hidden member-donors finding"
+        ],
+        [
+          "loop.png",
+          "How it works"
+        ]
+      ],
+      "status": "Working demo",
+      "status_note": "Runs on sample records; live connector not yet run",
+      "site": false
+    },
+    {
+      "repo": "gift-to-ledger-reconciliation",
+      "title": "Gift to Ledger Reconciliation",
+      "lane": "data",
+      "question": "Does what development says we raised match what finance booked, by fund, and what do we do about the gaps?",
+      "what": "Matches Salesforce gifts to ledger journal entries by fund, amount and date, sorts every difference into a type with a named owner and a next step, and proves the two totals bridge to the cent.",
+      "stack": [
+        "Salesforce",
+        "Power BI",
+        "Python"
+      ],
+      "sector": [
+        "Nonprofit",
+        "Fundraising",
+        "Finance operations"
+      ],
+      "topics": [
+        "reconciliation",
+        "data-foundation",
+        "salesforce",
+        "power-bi",
+        "python",
+        "nonprofit",
+        "fundraising",
+        "finance-operations"
+      ],
+      "tests": 48,
+      "demo": null,
+      "visuals": [
+        [
+          "01-month-end-run.png",
+          "Month-end run: every dollar of the gap explained"
+        ],
+        [
+          "loop.png",
+          "How it works"
+        ]
+      ],
+      "status": "Working demo",
+      "status_note": "Deployed to a Developer Edition org; Power BI file not yet opened in Desktop",
+      "pin": 4
+    },
+    {
+      "repo": "four-systems-one-answer",
+      "title": "Four Systems, One Answer",
+      "lane": "data",
+      "question": "Our numbers live in four systems and never match. Which one is right?",
+      "what": "Membership, donations, finance and programs load into one Azure SQL database through T-SQL stored procedures that validate, upsert and roll back as one transaction. A reconciliation checks each revenue stream against the ledger by branch and fund, and logs every disagreement with an owner and a next step.",
+      "stack": [
+        "Azure SQL Database",
+        "T-SQL",
+        "Python"
+      ],
+      "sector": [
+        "Nonprofit",
+        "Membership",
+        "Finance operations"
+      ],
+      "topics": [
+        "reconciliation",
+        "data-foundation",
+        "t-sql",
+        "sql-server",
+        "azure-sql",
+        "stored-procedures",
+        "etl",
+        "python",
+        "nonprofit",
+        "finance-operations"
+      ],
+      "tests": 27,
+      "demo": "results/index.html",
+      "demo_label": "Reconciliation results from a real run (static snapshot)",
+      "visuals": [
+        [
+          "03-exception-log.png",
+          "Exception log: every disagreement with an owner"
+        ],
+        [
+          "loop.png",
+          "How it works"
+        ]
+      ],
+      "status": "Working demo",
+      "status_note": "Runs on Azure SQL Database (free offer); the results page is a snapshot, not a live database link",
+      "pin": 3
+    },
+    {
+      "repo": "workforce-cost-to-ledger",
+      "title": "Workforce Cost to Ledger",
+      "lane": "data",
+      "question": "What does our workforce actually cost by department and location, and does payroll match the ledger?",
+      "what": "A C# service pulls an HRIS and a payroll provider's APIs (OAuth 2.0, retries, run log) into an on-premises SQL Server with the finance ledger. T-SQL places every dollar on a department and location, ties payroll to the ledger to the cent, and flags HRIS and payroll gaps with an owner. PowerShell backs it up, proves the backup by restoring it, and reports its health each morning.",
+      "stack": [
+        "C#",
+        "SQL Server",
+        "T-SQL",
+        "PowerShell"
+      ],
+      "sector": [
+        "Multi-site employers",
+        "Healthcare and clinics",
+        "Recreation and sports",
+        "Nonprofit",
+        "Finance operations",
+        "HR operations"
+      ],
+      "topics": [
+        "csharp",
+        "dotnet",
+        "sql-server",
+        "t-sql",
+        "powershell",
+        "oauth2",
+        "rest-api",
+        "etl",
+        "reconciliation",
+        "payroll",
+        "hris",
+        "workforce-analytics",
+        "finance-operations"
+      ],
+      "tests": 65,
+      "demo": "view/index.html",
+      "demo_label": "Workforce view from a real run (static snapshot)",
+      "visuals": [
+        [
+          "01-wins.png",
+          "What is working: people, pay and the ledger in step"
+        ],
+        [
+          "04-payroll-to-ledger.png",
+          "Payroll against the ledger, and each gap with an owner"
+        ]
+      ],
+      "status": "Working demo",
+      "status_note": "Tested end to end on SQL Server 2022 in a container standing in for an on-premises server; the HRIS and payroll APIs are mocks"
+    },
+    {
+      "repo": "claude-code-delivery-template",
+      "title": "Claude Code Delivery Template",
+      "lane": "tools",
+      "question": "How does a customer's question become a verified change running in production?",
+      "what": "A repeatable path from the client's question to a verified change, with Claude Code as the working partner. The question and the definition of success are written down first, and the check is done by a second reader, separate from the builder.",
+      "stack": [
+        "Claude Code",
+        "GitHub Actions",
+        "Python"
+      ],
+      "sector": [
+        "Consulting"
+      ],
+      "topics": [
+        "delivery-process",
+        "verification",
+        "claude-code",
+        "github-actions",
+        "python",
+        "consulting"
+      ],
+      "tests": 11,
+      "demo": null,
+      "visuals": [
+        [
+          "01-example-run.png",
+          "Example run"
+        ],
+        [
+          "loop.png",
+          "How it works"
+        ]
+      ],
+      "status": "Working demo",
+      "status_note": "Template and sample; the method used on real builds",
+      "also": [
+        {
+          "repo": "delivery-verifier-kit",
+          "label": "Verifier kit"
+        }
+      ],
+      "site": false
+    },
+    {
+      "repo": "retention-outreach",
+      "title": "Retention Outreach",
+      "lane": "tools",
+      "question": "Did the call keep the member?",
+      "what": "A member retention loop on standard Salesforce. Each morning a branch director gets a short call list of households whose visits have dropped off, with the reason each one is there. A call cannot close without an outcome and a note, so leaders can see whether calling kept families.",
+      "stack": [
+        "Salesforce",
+        "Flow",
+        "Validation rules"
+      ],
+      "sector": [
+        "Nonprofit",
+        "Membership"
+      ],
+      "topics": [
+        "member-retention",
+        "workflow",
+        "salesforce",
+        "apex",
+        "salesforce-flow",
+        "nonprofit",
+        "membership"
+      ],
+      "demo": null,
+      "visuals": [
+        [
+          "01-directors-morning.png",
+          "Director's morning"
+        ],
+        [
+          "04-dashboard.png",
+          "Did the calls work?"
+        ]
+      ],
+      "status": "Working demo",
+      "status_note": "Developer Edition org, fictional data",
+      "site": false
+    },
+    {
+      "repo": "community-ops",
+      "title": "Community Operations",
+      "lane": "tools",
+      "question": "Is every space safe to open, and is everyone on shift cleared to work there?",
+      "what": "Every failed check becomes a hazard that moves through review, repair and reinspection, and every shift shows who is cleared to work it. Nothing moves until a supervisor scores the risk, and a lapsing certification is flagged before the shift, not after.",
+      "stack": [
+        "Salesforce",
+        "Flow",
+        "Lightning Web Components"
+      ],
+      "sector": [
+        "Nonprofit",
+        "Multi-site"
+      ],
+      "topics": [
+        "operations",
+        "safety-checks",
+        "salesforce",
+        "apex",
+        "salesforce-flow",
+        "nonprofit",
+        "multi-site"
+      ],
+      "tests": 11,
+      "demo": null,
+      "org_tests": true,
+      "visuals": [
+        [
+          "01-todays-rounds.png",
+          "Today's rounds"
+        ],
+        [
+          "03-cleared-to-work.png",
+          "Cleared to work"
+        ]
+      ],
+      "status": "Working demo",
+      "status_note": "Developer Edition org, fictional data",
+      "also": [
+        {
+          "repo": "community-ops-power-platform",
+          "label": "Microsoft Power Platform version"
+        }
+      ],
+      "site": false
+    },
+    {
+      "repo": "community-ops-power-platform",
+      "title": "Community Operations on Power Platform",
+      "lane": "tools",
+      "question": "Is every space safe to open? The same question, answered on Microsoft Power Platform.",
+      "what": "The Community Operations design rebuilt on Dataverse, cloud flows and a model-driven app. One design, two platforms, and an honest account of where each one needed something different.",
+      "stack": [
+        "Power Platform",
+        "Dataverse",
+        "Power Automate"
+      ],
+      "sector": [
+        "Nonprofit",
+        "Multi-site"
+      ],
+      "topics": [
+        "operations",
+        "safety-checks",
+        "power-platform",
+        "dataverse",
+        "power-automate",
+        "nonprofit",
+        "multi-site"
+      ],
+      "demo": null,
+      "status": "Working demo",
+      "status_note": "Run end to end in a Dataverse developer environment on fictional data",
+      "site": false,
+      "visuals": [
+        [
+          "02-draft-hazard-created-by-flow.png",
+          "A failed check opens a Draft hazard on its own",
+          "from the Dataverse app, sample data"
+        ],
+        [
+          "05-risk-score-critical.png",
+          "Scored: Risk Score 60, Critical",
+          "from the Dataverse app, sample data"
+        ]
+      ]
+    },
+    {
+      "repo": "membership-sales-pipeline",
+      "title": "Membership Sales Pipeline",
+      "lane": "tools",
+      "question": "Of the families who walk in curious, how many join, how fast, and which follow-up actually gets them there, by branch?",
+      "what": "Six stages take a family from inquiry to joined on plain Salesforce. The follow-up cadence is scheduled the moment a family tours or starts a trial, every step comes with coaching, and wins and staff recognition come first.",
+      "stack": [
+        "Salesforce",
+        "Apex",
+        "Flow"
+      ],
+      "sector": [
+        "Nonprofit",
+        "Membership"
+      ],
+      "topics": [
+        "sales-pipeline",
+        "workflow",
+        "salesforce",
+        "apex",
+        "salesforce-flow",
+        "nonprofit",
+        "membership"
+      ],
+      "tests": 32,
+      "demo": null,
+      "org_tests": true,
+      "status": "Working demo",
+      "status_note": "Developer Edition org; 7 Apex tests pass in the org",
+      "site": false
+    },
+    {
+      "repo": "grant-report-assembly",
+      "title": "Grant Report Assembly",
+      "lane": "tools",
+      "question": "Could a grant report assemble itself, so the grants team spends its time with funders instead of spreadsheets?",
+      "what": "The gathering and arithmetic happen on their own in Microsoft 365: award letters, budget, ledger and branch results come together into a complete draft, and a person checks, writes and approves.",
+      "stack": [
+        "Power Automate",
+        "Power BI",
+        "SharePoint",
+        "Python"
+      ],
+      "sector": [
+        "Nonprofit",
+        "Grants"
+      ],
+      "topics": [
+        "grant-reporting",
+        "workflow",
+        "power-automate",
+        "power-bi",
+        "sharepoint",
+        "python",
+        "nonprofit",
+        "grants"
+      ],
+      "tests": 84,
+      "demo": "docs/sample-output/G-2026-002-Q3-2026-DRAFT.html",
+      "demo_label": "Sample draft report",
+      "status": "Working demo",
+      "status_note": "Logic tested; flows not yet run in a real tenant",
+      "site": false
+    },
+    {
+      "repo": "outlook-salesforce-check",
+      "title": "Outlook to Salesforce Check",
+      "lane": "data",
+      "question": "How much of our relationship history with donors and members lives only in someone's Outlook inbox?",
+      "what": "Reads mail headers from Microsoft Graph, matches them to Salesforce contacts, and answers with a number: by staff member and by segment, how many conversations never reached Salesforce, and which one has waited longest.",
+      "stack": [
+        "Microsoft Graph",
+        "Outlook",
+        "Salesforce",
+        "Python"
+      ],
+      "sector": [
+        "Nonprofit",
+        "Fundraising"
+      ],
+      "topics": [
+        "systems-integration",
+        "data-quality",
+        "microsoft-365",
+        "microsoft-graph",
+        "salesforce",
+        "python",
+        "nonprofit",
+        "fundraising"
+      ],
+      "tests": 24,
+      "demo": "docs/sample/summary.html",
+      "demo_label": "Sample summary",
+      "status": "Working demo",
+      "status_note": "Sample exports; live modes documented only",
+      "site": false
+    },
+    {
+      "repo": "program-outcomes-scorecard",
+      "title": "Program Outcomes Scorecard",
+      "lane": "data",
+      "question": "Are our programs changing lives the way we say they are, and does everyone count it the same way?",
+      "what": "One KPI dictionary that every program shares, then the scorecard, cost per outcome and a data-completeness check built from it, so the counting rules and the numbers can never drift apart. Wins come first.",
+      "stack": [
+        "Power BI",
+        "DAX",
+        "Python"
+      ],
+      "sector": [
+        "Nonprofit"
+      ],
+      "topics": [
+        "kpi-dictionary",
+        "outcomes-measurement",
+        "power-bi",
+        "dax",
+        "python",
+        "nonprofit"
+      ],
+      "tests": 51,
+      "demo": "",
+      "demo_label": "Open the scorecard",
+      "status": "Working demo",
+      "status_note": "Power BI project not yet opened in Desktop",
+      "site": false
+    },
+    {
+      "repo": "monthly-report-autopilot",
+      "title": "Monthly Report Autopilot",
+      "lane": "data",
+      "question": "What if the monthly report built itself, and your team just checked it?",
+      "what": "Six months of messy Excel exports (renamed columns, a re-sent file, overlapping dates, text where numbers belong) cleaned by one set of Power Query rules, tied to each file's own totals, and refreshed on a schedule into a two-page Power BI report that leads with wins.",
+      "stack": [
+        "Power BI",
+        "Power Query",
+        "DAX",
+        "SharePoint",
+        "Python"
+      ],
+      "sector": [
+        "Nonprofit"
+      ],
+      "topics": [
+        "power-bi",
+        "power-query",
+        "dax",
+        "report-automation",
+        "data-cleaning",
+        "sharepoint",
+        "python",
+        "nonprofit"
+      ],
+      "tests": 45,
+      "demo": "",
+      "demo_label": "Open the preview",
+      "visuals": [
+        [
+          "powerbi-01-monthly-summary.png",
+          "Power BI, Monthly Summary: wins first, each program against its target",
+          "from the live Power BI report, sample data"
+        ],
+        [
+          "powerbi-02-what-changed.png",
+          "Power BI, What Changed and Why: change by program and site, notes, load check",
+          "from the live Power BI report, sample data"
+        ],
+        [
+          "loop.png",
+          "How it works"
+        ]
+      ],
+      "status": "Working demo",
+      "status_note": "Live in the Power BI service on sample data, refresh verified against the tests; no public Power BI link",
+      "pin": 1
+    },
+    {
+      "repo": "member-donor-pulse",
+      "title": "Member and Donor Pulse",
+      "lane": "data",
+      "question": "What if leadership saw members, programs, giving and budget in one place, starting with what is going well?",
+      "what": "A seven-page Power BI report for a fictional three-branch membership organization: members and retention, programs, fundraising, member-donors, budget and tours to joins. One shared branch and date dimension, every page opening with a win, generated as PBIP from Python, deployed through the Fabric API, and verified against an independent Python copy (118 figures).",
+      "stack": [
+        "Power BI",
+        "DAX",
+        "Power Query",
+        "SharePoint",
+        "Python"
+      ],
+      "sector": [
+        "Nonprofit"
+      ],
+      "topics": [
+        "power-bi",
+        "dax",
+        "power-query",
+        "semantic-model",
+        "membership",
+        "fundraising",
+        "sharepoint",
+        "python",
+        "nonprofit"
+      ],
+      "tests": 38,
+      "demo": null,
+      "visuals": [
+        [
+          "powerbi-01-the-pulse.png",
+          "Power BI, The Pulse: retention, giving and budget, wins first",
+          "from the live Power BI report, sample data"
+        ],
+        [
+          "powerbi-05-member-donor.png",
+          "Power BI, Member-Donor Intelligence: members who also give, donors to re-engage",
+          "from the live Power BI report, sample data"
+        ],
+        [
+          "powerbi-07-tours-to-joins.png",
+          "Power BI, Tours to Joins: the funnel, conversion by branch, tour guides",
+          "from the live Power BI report, sample data"
+        ]
+      ],
+      "status": "Working demo",
+      "status_note": "Live in the Power BI service on sample data, refresh verified against a Python copy; no public Power BI link"
+    },
+    {
+      "repo": "donor-data-governance",
+      "title": "Donor Data Governance",
+      "lane": "data",
+      "question": "Can a fundraising team trust its donor data enough to decide with it?",
+      "what": "A data health view with 11 quality measures and a cleanup queue, a playbook with standards and a 90-day rollout plan, and an intake workbook that gives data requests a front door. All of it maintainable by the people who already work there.",
+      "stack": [
+        "Python",
+        "Node",
+        "Excel"
+      ],
+      "sector": [
+        "Nonprofit",
+        "Fundraising"
+      ],
+      "topics": [
+        "data-governance",
+        "data-quality",
+        "python",
+        "nodejs",
+        "nonprofit",
+        "fundraising"
+      ],
+      "tests": 5,
+      "demo": "dist/03_Donor_Data_Health_Dashboard.html",
+      "demo_label": "Data health view",
+      "status": "Working demo",
+      "status_note": "Synthetic donor data",
+      "site": false
+    },
+    {
+      "repo": "riverbend-community-intelligence",
+      "title": "Riverbend Community Intelligence",
+      "lane": "tools",
+      "question": "Which centers are healthy, which need attention, and why?",
+      "what": "One page for eight centers: every center gets a status, what is going well, and what needs attention, with the numbers behind each call.",
+      "stack": [
+        "Chart.js",
+        "Python",
+        "GitHub Pages"
+      ],
+      "sector": [
+        "Nonprofit",
+        "Multi-site"
+      ],
+      "topics": [
+        "kpi-tracking",
+        "data-visualization",
+        "chartjs",
+        "python",
+        "github-pages",
+        "nonprofit",
+        "multi-site"
+      ],
+      "tests": 12,
+      "demo": "",
+      "demo_label": "Open the live page",
+      "status": "Working demo",
+      "status_note": "Power BI version planned, not built",
+      "site": false
+    },
+    {
+      "repo": "copilot-documents-agent",
+      "title": "Answers From Your Own Documents",
+      "lane": "tools",
+      "question": "Staff keep asking the same questions, and the answers are already in SharePoint. Can they get the answer, and the document it came from, in seconds?",
+      "what": "A Copilot Studio agent over a SharePoint folder of sample policies. It answers only from those documents, cites the source every time, says plainly when the answer is not there, and declines to invent policy. Tested against 17 questions written before the build, with the results reported as they came.",
+      "stack": [
+        "Copilot Studio",
+        "SharePoint",
+        "Power Platform",
+        "Python"
+      ],
+      "sector": [
+        "Nonprofit",
+        "Multi-site"
+      ],
+      "topics": [
+        "copilot-studio",
+        "sharepoint",
+        "power-platform",
+        "knowledge-management",
+        "grounded-answers",
+        "ai-guardrails",
+        "evaluation",
+        "environment-variables",
+        "nonprofit",
+        "multi-site",
+        "python"
+      ],
+      "tests": 58,
+      "demo": "docs/walkthrough.html",
+      "demo_label": "Walkthrough with screenshots",
+      "demo_kind": "walkthrough",
+      "visuals": [
+        [
+          "03-answer-with-citation.png",
+          "An answer with the policy it came from",
+          "from the Copilot Studio test pane, sample data"
+        ],
+        [
+          "05-not-in-documents.png",
+          "Not in the documents, so it says so",
+          "from the Copilot Studio test pane, sample data"
+        ]
+      ],
+      "status": "Working demo",
+      "status_note": "Built and tested in a Power Platform developer environment on fictional documents; a walkthrough page, since the agent needs a signed-in user",
+      "site": false
+    },
+    {
+      "repo": "type-it-once-flow",
+      "title": "Type It Once",
+      "lane": "tools",
+      "question": "Staff type the same thing into two systems. Can they enter it once, and have a person approve only what matters?",
+      "what": "A Power Automate flow that takes a new hire entered once in Microsoft Lists and creates the matching record in a second system (Dataverse). Duplicate check plus an alternate key, an approval when pay is at or above a threshold, Try and Catch with a named person emailed on failure, and a run log row for every run. The flow is written as code, tested offline, and exported as a solution.",
+      "stack": [
+        "Power Automate",
+        "Dataverse",
+        "SharePoint",
+        "Power Platform",
+        "Python"
+      ],
+      "sector": [
+        "Multi-site employers",
+        "Nonprofit",
+        "HR operations",
+        "Finance operations"
+      ],
+      "topics": [
+        "power-automate",
+        "dataverse",
+        "sharepoint",
+        "microsoft-lists",
+        "power-platform",
+        "approvals",
+        "error-handling",
+        "data-entry",
+        "workflow-automation",
+        "environment-variables",
+        "hr-operations",
+        "python"
+      ],
+      "tests": 29,
+      "demo": "docs/walkthrough.html",
+      "demo_label": "Walkthrough with screenshots",
+      "demo_kind": "walkthrough",
+      "visuals": [
+        [
+          "02-flow-duplicate-and-approval.png",
+          "Duplicate check, then approval only for what matters",
+          "from the Power Automate designer, sample data"
+        ],
+        [
+          "04-flow-catch.png",
+          "When it fails, a person is told and nothing is lost",
+          "from the Power Automate designer, sample data"
+        ]
+      ],
+      "status": "Reference design",
+      "status_note": "Built in a Power Platform developer environment and passes the Flow checker; first end-to-end run waits on a one-time connection sign-in",
+      "site": false
+    },
+    {
+      "repo": "powerbi-build-pipeline",
+      "title": "Power BI Build Pipeline",
+      "lane": "tools",
+      "question": "Why does every Power BI build start from scratch?",
+      "what": "Eight chained Claude Code skills script the repeatable start of a build: clean the exports, scaffold the model and measures, stub the pages, apply a theme and write up the findings. Every stage reports its own pass or fail.",
+      "stack": [
+        "Power BI",
+        "Claude Code",
+        "Python",
+        "GitHub Actions"
+      ],
+      "sector": [
+        "Nonprofit"
+      ],
+      "topics": [
+        "analytics-engineering",
+        "semantic-model",
+        "power-bi",
+        "dax",
+        "claude-code",
+        "python",
+        "nonprofit"
+      ],
+      "tests": 10,
+      "demo": null,
+      "status": "Working demo",
+      "status_note": "Opening in Power BI Desktop not yet verified",
+      "site": false
+    },
+    {
+      "repo": "delivery-verifier-kit",
+      "title": "Delivery Verifier Kit",
+      "lane": "tools",
+      "question": "Does the work match what was asked, or only what the builder says it did?",
+      "what": "A second reader that checks delivery against the original ask without seeing the builder's reasoning, packaged as a Claude Code plugin.",
+      "stack": [
+        "Claude Code",
+        "Python"
+      ],
+      "sector": [
+        "Consulting"
+      ],
+      "topics": [
+        "verification",
+        "ai-agents",
+        "claude-code",
+        "python",
+        "consulting"
+      ],
+      "tests": 28,
+      "demo": null,
+      "status": "Working demo",
+      "status_note": "Adapted from the verifier run on every build before it ships",
+      "site": false
+    },
+    {
+      "repo": "venue-performance-pulse",
+      "title": "Venue Performance Pulse",
+      "lane": "tools",
+      "question": "Is the park on plan this month, what is driving the gap, and what do we tell the owner?",
+      "what": "Puts a sports venue's month on one page and drafts the owner letter from the same numbers, so the manager starts from a checked draft instead of a blank page.",
+      "stack": [
+        "Python",
+        "Claude"
+      ],
+      "sector": [
+        "Sports venues",
+        "Recreation"
+      ],
+      "topics": [
+        "operations-review",
+        "ai-drafting",
+        "claude",
+        "python",
+        "sports-venues",
+        "recreation"
+      ],
+      "tests": 28,
+      "demo": "",
+      "demo_label": "Open the month",
+      "status": "Working demo",
+      "status_note": "Sample data",
+      "site": false
+    },
+    {
+      "repo": "riverbend-demo-data",
+      "title": "Riverbend Demo Data",
+      "lane": "data",
+      "question": "What does a believable nonprofit look like in data, with the story built in?",
+      "what": "One fictional organization with branches and members, with story moments built into the data. Relative dates and fixed seeds keep every demo current, and the tests check that each story beat is still there.",
+      "stack": [
+        "Python",
+        "pytest"
+      ],
+      "sector": [
+        "Nonprofit",
+        "Membership"
+      ],
+      "topics": [
+        "synthetic-data",
+        "demo-data",
+        "python",
+        "nonprofit",
+        "membership"
+      ],
+      "tests": 162,
+      "demo": null,
+      "status": "Sample dataset",
+      "status_note": "Tests check each story beat is still in the data",
+      "site": false
+    },
+    {
+      "repo": "tallow-creek-demo-data",
+      "title": "Tallow Creek Demo Data",
+      "lane": "data",
+      "question": "What does a sports complex look like in data, from the pro forma to month 24?",
+      "what": "One fictional sports park run under a management agreement, carried from its approved pro forma through 24 months of operations, so planning tools and operating tools share the same numbers.",
+      "stack": [
+        "Python"
+      ],
+      "sector": [
+        "Sports venues",
+        "Recreation"
+      ],
+      "topics": [
+        "synthetic-data",
+        "demo-data",
+        "python",
+        "sports-venues",
+        "recreation"
+      ],
+      "tests": 12,
+      "demo": null,
+      "status": "Sample dataset",
+      "status_note": "Regenerates byte for byte",
+      "site": false
+    }
+  ]
+}
