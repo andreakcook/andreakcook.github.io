@@ -27,11 +27,41 @@
       "next": "<code>staff-enablement-kit</code> Short guides and practice runs that help staff pick up a new tool with confidence."
     }
   ],
+  "outcomes": [
+    {
+      "id": "numbers",
+      "n": "01",
+      "title": "A leadership team that can act on its own numbers"
+    },
+    {
+      "id": "foresight",
+      "n": "02",
+      "title": "A leader who can see what's coming"
+    },
+    {
+      "id": "room",
+      "n": "03",
+      "title": "People with room to do the work that actually needs them"
+    }
+  ],
+  "bio": {
+    "summary": "Andrea K. Cook is an executive and solutions architect with more than twenty years of leadership across operations, sales and financial operations.",
+    "short": "Andrea K. Cook is an executive and solutions architect with more than twenty years of leadership across operations, sales and financial operations. As Managing Partner of 2N2 Solutions, a member of the Microsoft AI Cloud Partner Program, she designs how growing businesses and nonprofits run, and she is known for bringing order to complexity through integrated systems, a shared language for data and steady leadership through change.",
+    "long": [
+      "Andrea K. Cook is an executive and solutions architect who believes technology earns its place when it frees people to do their best work. Across more than twenty years of leadership, she has focused on bringing order to complexity, with a calm, candid style.",
+      "As Managing Partner and Solutions Architect of 2N2 Solutions, Andrea leads a consultancy that advises, builds and works inside the finance and operations of growing businesses and nonprofits. She designs the operating model for an AI-enabled organization, and 2N2 implements it alongside each client's team and stays engaged as their needs evolve.",
+      "2N2 Solutions was founded in financial operations more than a decade ago, and under Andrea's leadership it has grown with its clients into a practice where finance, operations, data and AI come together. The firm is a member of the Microsoft AI Cloud Partner Program and works across Microsoft, Salesforce, Claude, ChatGPT and other platforms, integrating with the CRM, HRIS and finance systems clients already run, on premises or in the cloud. Across eleven industries, the results are consistent: less time on manual effort, more confidence in the numbers and leaders equipped to make timely decisions.",
+      "Before 2N2, Andrea served as a senior executive director and operations executive. Over the course of her career she has led operations, sales, fundraising and business development across nonprofit and business environments, building cultures where people are developed, recognized and trusted with real responsibility. A practiced leader of change, she has guided teams through turnarounds, restructuring and new ways of working, and she was repeatedly the executive asked to step in when an operation needed fresh direction.",
+      "What Andrea cares about most is the people doing the work. She has spent her career developing teams and the leaders within them, and she brings that same care to every engagement, measuring success by what is true afterward: a leadership team that can act on its own numbers, a leader who can see what's coming and people with room to do the work that actually needs them.",
+      "Andrea holds an MBA in Leadership from Liberty University and a Bachelor of Science in Business, with a minor in Health and Wellness, from Austin Peay State University. 2N2 Solutions is based in Tampa Bay and serves clients across the United States."
+    ]
+  },
   "repos": [
     {
       "repo": "ai-ops-platform-architecture",
       "title": "AI Ops Platform Architecture",
       "lane": "direction",
+      "outcome": "room",
       "question": "How can AI assistants work in your business records and still leave a trail a person can read?",
       "what": "The design of an AI operations platform on Microsoft 365: assistants and people share the same records, every write goes through one tool layer, and an activity log shows who changed what and why. Design decisions are written down, with a runnable model of the tool layer's rules.",
       "stack": [
@@ -84,7 +114,8 @@
       "repo": "audited-mcp-connector",
       "title": "Audited MCP Connector",
       "lane": "tools",
-      "question": "How do you let an AI agent post to the books without trusting it blindly?",
+      "outcome": "room",
+      "question": "How do you let an AI agent record payments and invoices without trusting it blindly?",
       "what": "A Node MCP server that gives Claude read access to an accounting API and a guarded way to write. Every write is a preview, a person's yes, a balance re-check and an audit log line that names who approved it. Tested against an accounting sandbox API.",
       "stack": [
         "Node",
@@ -116,13 +147,51 @@
         ]
       ],
       "status": "Working demo",
-      "status_note": "Tested against an accounting sandbox; adapted from a connector in daily use on live books",
-      "pin": 6
+      "status_note": "Tested against an accounting sandbox; adapted from a connector in daily use on live financials",
+      "pin": 6,
+      "feature": {
+        "results_label": "Evaluation and guardrails",
+        "results": [
+          {
+            "value": "12",
+            "label": "Read tools"
+          },
+          {
+            "value": "4",
+            "label": "Write tools"
+          },
+          {
+            "value": "12",
+            "label": "Offline checks"
+          }
+        ],
+        "decisions": [
+          {
+            "lead": "Preview, then confirm.",
+            "text": "No tool posts directly. The preview is written for the person who approves it."
+          },
+          {
+            "lead": "Balance re-check.",
+            "text": "If the invoice changed between preview and confirm, nothing posts."
+          },
+          {
+            "lead": "Audit log.",
+            "text": "Every posted write and every failed post is appended."
+          }
+        ],
+        "rollout_label": "Testing stages",
+        "rollout": [
+          "Read tools against a sandbox company.",
+          "The full write cycle in the sandbox, including every rejection branch.",
+          "Before any production use, one minimal controlled write that a person verifies in the accounting system and then reverses."
+        ]
+      }
     },
     {
       "repo": "discovery-to-scope",
       "title": "Discovery to Scope",
       "lane": "direction",
+      "outcome": "room",
       "question": "How do we get from a good discovery conversation to a scope and estimate both sides trust, fast and consistently?",
       "what": "A guided discovery flow in Salesforce opens with the client's question, then Claude proposes requirements, a fit call on each and estimate lines. Every proposal lands as a draft a person reviews and approves before it reaches the statement of work.",
       "stack": [
@@ -259,6 +328,7 @@
       "repo": "gift-to-ledger-reconciliation",
       "title": "Gift to Ledger Reconciliation",
       "lane": "data",
+      "outcome": "numbers",
       "question": "Does what development says we raised match what finance booked, by fund, and what do we do about the gaps?",
       "what": "Matches Salesforce gifts to ledger journal entries by fund, amount and date, sorts every difference into a type with a named owner and a next step, and proves the two totals bridge to the cent.",
       "stack": [
@@ -286,7 +356,7 @@
       "visuals": [
         [
           "01-month-end-run.png",
-          "Month-end run: every dollar of the gap explained"
+          "Monthly run: every dollar of the gap explained"
         ],
         [
           "loop.png",
@@ -301,6 +371,7 @@
       "repo": "four-systems-one-answer",
       "title": "Four Systems, One Answer",
       "lane": "data",
+      "outcome": "numbers",
       "question": "Our numbers live in four systems and never match. Which one is right?",
       "what": "Membership, donations, finance and programs load into one Azure SQL database through T-SQL stored procedures that validate, upsert and roll back as one transaction. A reconciliation checks each revenue stream against the ledger by branch and fund, and logs every disagreement with an owner and a next step.",
       "stack": [
@@ -357,7 +428,7 @@
       "sector": [
         "Multi-site employers",
         "Healthcare and clinics",
-        "Recreation and sports",
+        "Recreation",
         "Nonprofit",
         "Finance operations",
         "HR operations"
@@ -386,13 +457,58 @@
           "What is working: people, pay and the ledger in step"
         ],
         [
+          "loop.png",
+          "How it works"
+        ],
+        [
+          "02-labor-cost.png",
+          "Labor cost by department and location"
+        ],
+        [
           "04-payroll-to-ledger.png",
           "Payroll against the ledger, and each gap with an owner"
         ]
       ],
       "status": "Working demo",
       "status_note": "Tested end to end on SQL Server 2022 in a container standing in for an on-premises server; the HRIS and payroll APIs are mocks",
-      "site": false
+      "outcome": "numbers",
+      "feature": {
+        "results": [
+          {
+            "value": "13",
+            "label": "Biweekly pay runs"
+          },
+          {
+            "value": "$1,240.00",
+            "label": "A payroll journal keyed short"
+          },
+          {
+            "value": "$12,919.50",
+            "label": "Pay that cannot be placed yet"
+          }
+        ],
+        "decisions": [
+          {
+            "lead": "Three systems, linked by employee number.",
+            "text": "The HRIS and the payroll provider are separate sources, linked only by the employee number payroll stores. A combined feed would hide exactly the thing leaders need to see."
+          },
+          {
+            "lead": "One transaction around the whole apply.",
+            "text": "HRIS, payroll and finance land together or not at all, so no report ever shows payroll from tonight against a ledger from last night."
+          },
+          {
+            "lead": "Labels are settings; the database stays neutral.",
+            "text": "What people see (Location, Branch, Clinic; Department, Program, Service line) comes from Labels. The same build serves a company, a clinic group or a nonprofit without touching the SQL."
+          }
+        ],
+        "rollout": [
+          "The employer's own HRIS and payroll provider in place of the mocks, with field names mapped in one file",
+          "The same change history on pay lines, payroll workers and ledger lines that employee records have today",
+          "A Power BI report reading the same views in place of the static page",
+          "Scheduling on the on-premises Windows server, through Task Scheduler or SQL Server Agent",
+          "The maintained Microsoft package for retries in place of the hand-written handler"
+        ]
+      }
     },
     {
       "repo": "claude-code-delivery-template",
@@ -695,6 +811,7 @@
       "repo": "monthly-report-autopilot",
       "title": "Monthly Report Autopilot",
       "lane": "data",
+      "outcome": "foresight",
       "question": "What if the monthly report built itself, and your team just checked it?",
       "what": "Six months of messy Excel exports (renamed columns, a re-sent file, overlapping dates, text where numbers belong) cleaned by one set of Power Query rules, tied to each file's own totals, and refreshed on a schedule into a two-page Power BI report that leads with wins.",
       "stack": [
@@ -738,12 +855,50 @@
       ],
       "status": "Working demo",
       "status_note": "Live in the Power BI service on sample data, refresh verified against the tests; no public Power BI link",
-      "pin": 1
+      "pin": 1,
+      "feature": {
+        "results": [
+          {
+            "value": "581",
+            "label": "Households served, up 75 from September"
+          },
+          {
+            "value": "61",
+            "label": "New households, up 27"
+          },
+          {
+            "value": "7",
+            "label": "Files read. Every file ties."
+          }
+        ],
+        "decisions": [
+          {
+            "lead": "Wins first, and the why from people.",
+            "text": "The data shows where a number moved; program leads say why, in their words. Trade-off: one more sheet to keep."
+          },
+          {
+            "lead": "Every file ties to its own footer, on the report.",
+            "text": "The review starts from one line instead of re-adding columns. Trade-off: an export with no footer shows as \"check this file\"."
+          },
+          {
+            "lead": "A SharePoint folder, named by two parameters.",
+            "text": "Scheduled refresh needs no gateway, and moving the build to an organization's own files is a parameter change. Trade-off: one sign-in on the first refresh."
+          }
+        ],
+        "rollout": [
+          "The organization's real export, with its own column names, and a check that the first month ties",
+          "Measure definitions, targets and owners agreed with program leads before anything is built",
+          "Row-level security if program leads should see only their own program",
+          "An alert to the report owner when a refresh fails or a file does not tie",
+          "A privacy review before any household-level data reaches the model"
+        ]
+      }
     },
     {
       "repo": "member-donor-pulse",
       "title": "Member and Donor Pulse",
       "lane": "data",
+      "outcome": "foresight",
       "question": "What if leadership saw members, programs, giving and budget in one place, starting with what is going well?",
       "what": "A seven-page Power BI report for a fictional three-branch membership organization: members and retention, programs, fundraising, member-donors, budget and tours to joins. One shared branch and date dimension, every page opening with a win, generated as PBIP from Python, deployed through the Fabric API, and verified against an independent Python copy (118 figures).",
       "stack": [
@@ -787,7 +942,8 @@
         ]
       ],
       "status": "Working demo",
-      "status_note": "Live in the Power BI service on sample data, refresh verified against a Python copy; no public Power BI link"
+      "status_note": "Live in the Power BI service on sample data, refresh verified against a Python copy; no public Power BI link",
+      "site": false
     },
     {
       "repo": "donor-data-governance",
@@ -1035,7 +1191,17 @@
       "demo_label": "Open the month",
       "status": "Working demo",
       "status_note": "Sample data",
-      "site": false
+      "outcome": "foresight",
+      "visuals": [
+        [
+          "01-month.png",
+          "The month: results against budget, what moved the result, revenue by line and twelve months"
+        ],
+        [
+          "02-letter.png",
+          "The owner letter, approved, with each figure highlighted and traced"
+        ]
+      ]
     },
     {
       "repo": "riverbend-demo-data",

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<!-- The About page. scripts/build.py fills the gen blocks of _templates/about-page.html: the head
+     tags and the bio paragraphs from portfolio.json ("bio"), the top bar and footer from the home
+     page. Change the shell or the manifest and run the build; a change made to about.html is
+     overwritten. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- gen:head -->
+<!-- /gen:head -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Sora:wght@600;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- gen:top -->
+<!-- /gen:top -->
+
+<main id="main">
+
+<header class="build-head">
+  <div class="wrap">
+    <nav class="trail" aria-label="Breadcrumb">
+      <a class="back" href="index.html#work">All work</a>
+    </nav>
+    <h1>Andrea K. Cook</h1>
+    <p class="role">Managing Partner &amp; Solutions Architect</p>
+  </div>
+</header>
+
+<section class="section profile" aria-label="About">
+  <div class="wrap">
+    <img class="portrait" src="assets/img/andrea-k-cook.jpg" width="900" height="900" alt="Andrea K. Cook">
+    <div class="prose">
+<!-- gen:bio -->
+<!-- /gen:bio -->
+    </div>
+  </div>
+</section>
+
+<section class="strip" aria-label="Contact">
+  <div class="wrap">
+    <p class="question">What's the decision standing between you and your next stage of growth?</p>
+    <ul class="contact">
+      <li><a class="btn solid" href="mailto:hello@andreakcook.com">Email</a></li>
+      <li><a class="btn" href="https://www.linkedin.com/in/andreakcook">LinkedIn</a></li>
+      <li><a class="btn" href="https://github.com/andreakcook">GitHub</a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<!-- gen:foot -->
+<!-- /gen:foot -->
+</body>
+</html>

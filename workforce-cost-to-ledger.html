@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<!-- A build page. scripts/build.py fills the gen blocks of _templates/build-page.html from
+     portfolio.json and writes one page per feature build. Change the shell or the manifest and
+     run the build; a change made to a generated page is overwritten. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- gen:head -->
+<title>Workforce Cost to Ledger | Andrea K. Cook</title>
+<meta name="description" content="What does our workforce actually cost by department and location, and does payroll match the ledger?">
+<link rel="canonical" href="https://andreakcook.com/workforce-cost-to-ledger.html">
+<meta property="og:title" content="Workforce Cost to Ledger">
+<meta property="og:description" content="What does our workforce actually cost by department and location, and does payroll match the ledger?">
+<meta property="og:url" content="https://andreakcook.com/workforce-cost-to-ledger.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://andreakcook.com/assets/img/og-portfolio.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /gen:head -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Sora:wght@600;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- gen:top -->
+<header class="top">
+  <div class="wrap">
+    <a class="name" href="index.html#top">Andrea K. Cook</a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="index.html#work">Work</a></li>
+        <li><a href="index.html#approach">How I work</a></li>
+        <li><a href="index.html#about">About</a></li>
+      </ul>
+    </nav>
+    <nav class="reach" aria-label="Contact">
+      <ul>
+        <li><a href="mailto:hello@andreakcook.com">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/andreakcook">LinkedIn</a></li>
+        <li><a href="https://github.com/andreakcook">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<!-- /gen:top -->
+
+<main id="main">
+
+<!-- gen:build -->
+<article class="card build">
+  <header class="build-head">
+    <div class="wrap">
+      <nav class="trail" aria-label="Breadcrumb">
+        <a class="back" href="index.html#work">All work</a>
+        <a class="group" href="index.html#outcome-numbers"><span class="n">01</span><span class="t">A leadership team that can act on its own numbers</span></a>
+      </nav>
+      <h1>Workforce Cost to Ledger</h1>
+      <div class="brief"><div class="ask"><h2 class="k">The decision</h2><p class="q">What does our workforce actually cost by department and location, and does payroll match the ledger?</p></div><div class="figures"><h2 class="k">From the sample run</h2><dl class="results"><div><dt>Biweekly pay runs</dt><dd>13</dd></div><div><dt>A payroll journal keyed short</dt><dd>$1,240.00</dd></div><div><dt>Pay that cannot be placed yet</dt><dd>$12,919.50</dd></div></dl></div></div>
+    </div>
+  </header>
+  <div class="sheet">
+    <div class="wrap">
+      <div class="overview">
+        <div class="text"><h2 class="k">What I built</h2><p class="what">A C# service pulls an HRIS and a payroll provider&#x27;s APIs (OAuth 2.0, retries, run log) into an on-premises SQL Server with the finance ledger. T-SQL places every dollar on a department and location, ties payroll to the ledger to the cent, and flags HRIS and payroll gaps with an owner. PowerShell backs it up, proves the backup by restoring it, and reports its health each morning.</p><dl class="facts"><dt>Status</dt><dd><strong>Working demo</strong>. Tested end to end on SQL Server 2022 in a container standing in for an on-premises server; the HRIS and payroll APIs are mocks</dd><dt>Built with</dt><dd>C#, SQL Server, T-SQL, PowerShell</dd><dt>Evidence</dt><dd>65 automated tests</dd></dl></div>
+        <div class="exhibits"><a class="shot" href="assets/img/vis-workforce-cost-to-ledger-01-wins.png"><span class="label">Exhibit 1</span><strong>What is working: people, pay and the ledger in step</strong><img src="assets/img/vis-workforce-cost-to-ledger-01-wins.png" width="2360" height="940" loading="lazy" alt="Workforce Cost to Ledger: What is working: people, pay and the ledger in step."><span class="src">Source: screenshot from the repo</span></a></div>
+      </div>
+      <div><h2 class="k">Design decisions</h2><ol class="decisions"><li><strong>Three systems, linked by employee number.</strong> <span>The HRIS and the payroll provider are separate sources, linked only by the employee number payroll stores. A combined feed would hide exactly the thing leaders need to see.</span></li><li><strong>One transaction around the whole apply.</strong> <span>HRIS, payroll and finance land together or not at all, so no report ever shows payroll from tonight against a ledger from last night.</span></li><li><strong>Labels are settings; the database stays neutral.</strong> <span>What people see (Location, Branch, Clinic; Department, Program, Service line) comes from Labels. The same build serves a company, a clinic group or a nonprofit without touching the SQL.</span></li></ol></div>
+      <div><a class="shot" href="assets/img/vis-workforce-cost-to-ledger-loop.png"><span class="label">Exhibit 2</span><strong>How it works</strong><img src="assets/img/vis-workforce-cost-to-ledger-loop.png" width="2560" height="720" loading="lazy" alt="Workforce Cost to Ledger: How it works."><span class="src">Source: diagram from the repo</span></a></div>
+      <div class="gallery"><h2 class="k">Evidence</h2><div class="shots"><a class="shot" href="assets/img/vis-workforce-cost-to-ledger-02-labor-cost.png"><span class="label">Exhibit 3</span><strong>Labor cost by department and location</strong><img src="assets/img/vis-workforce-cost-to-ledger-02-labor-cost.png" width="2360" height="1720" loading="lazy" alt="Workforce Cost to Ledger: Labor cost by department and location."><span class="src">Source: screenshot from the repo</span></a><a class="shot" href="assets/img/vis-workforce-cost-to-ledger-04-payroll-to-ledger.png"><span class="label">Exhibit 4</span><strong>Payroll against the ledger, and each gap with an owner</strong><img src="assets/img/vis-workforce-cost-to-ledger-04-payroll-to-ledger.png" width="2360" height="3440" loading="lazy" alt="Workforce Cost to Ledger: Payroll against the ledger, and each gap with an owner."><span class="src">Source: screenshot from the repo</span></a></div></div>
+      <div class="rollout"><h2 class="k">What a rollout adds</h2><ul><li>The employer&#x27;s own HRIS and payroll provider in place of the mocks, with field names mapped in one file</li><li>The same change history on pay lines, payroll workers and ledger lines that employee records have today</li><li>A Power BI report reading the same views in place of the static page</li><li>Scheduling on the on-premises Windows server, through Task Scheduler or SQL Server Agent</li><li>The maintained Microsoft package for retries in place of the hand-written handler</li></ul></div>
+      <div class="links"><a class="btn live" href="https://andreakcook.github.io/workforce-cost-to-ledger/view/index.html">Workforce view from a real run (static snapshot)</a><a class="btn" href="https://github.com/andreakcook/workforce-cost-to-ledger">View the code</a></div>
+    </div>
+  </div>
+</article>
+<nav class="pager" aria-label="Builds"><div class="wrap"><a class="prev" href="audited-mcp-connector.html"><span class="label">Previous build</span><strong>Audited MCP Connector</strong></a><a class="all btn" href="index.html#work">All work</a><a class="next" href="monthly-report-autopilot.html"><span class="label">Next build</span><strong>Monthly Report Autopilot</strong></a></div></nav>
+<!-- /gen:build -->
+
+<section class="strip" aria-label="Contact">
+  <div class="wrap">
+    <p class="question">What's the decision standing between you and your next stage of growth?</p>
+    <ul class="contact">
+      <li><a class="btn solid" href="mailto:hello@andreakcook.com">Email</a></li>
+      <li><a class="btn" href="https://www.linkedin.com/in/andreakcook">LinkedIn</a></li>
+      <li><a class="btn" href="https://github.com/andreakcook">GitHub</a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<!-- gen:foot -->
+<footer class="foot dark">
+  <div class="wrap">
+    <p class="sig">Built by Andrea K. Cook.</p>
+    <ul>
+      <li><a href="mailto:hello@andreakcook.com">Email</a></li>
+      <li><a href="https://www.linkedin.com/in/andreakcook">LinkedIn</a></li>
+      <li><a href="https://github.com/andreakcook">GitHub</a></li>
+    </ul>
+  </div>
+</footer>
+<!-- /gen:foot -->
+<script src="assets/viewer.js" defer></script>
+</body>
+</html>

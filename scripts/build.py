@@ -1,10 +1,12 @@
 """Build every portfolio surface from portfolio.json.
 
-One source of truth, four outputs:
+One source of truth, six outputs:
   1. index.html   the generated blocks between <!-- gen:NAME --> markers
-  2. assets/img   banner images copied from each sibling repo
-  3. ../andreakcook/README.md   the GitHub profile page
-  4. ../<repo>/README.md        the "At a glance" block in each repo
+  2. <repo>.html  one whole page per feature build, from _templates/build-page.html
+  3. about.html   the long bio, from _templates/about-page.html
+  4. assets/img   banner images copied from each sibling repo
+  5. ../andreakcook/README.md   the GitHub profile page
+  6. ../<repo>/README.md        the "At a glance" block in each repo
 
 Adding a build: add one entry to portfolio.json, then run
     python3 scripts/build.py
@@ -18,12 +20,19 @@ import html
 import json
 import re
 import shutil
+import struct
 import sys
 from pathlib import Path
+from typing import NamedTuple
 
 SITE = Path(__file__).resolve().parent.parent
 ROOT = SITE.parent
 MANIFEST = SITE / "portfolio.json"
+PAGE_SHELL = SITE / "_templates" / "build-page.html"
+ABOUT_SHELL = SITE / "_templates" / "about-page.html"
+ABOUT_PAGE = "about.html"
+SITE_URL = "https://andreakcook.com"
+PREVIEW_IMAGE = "assets/img/og-portfolio.png"
 
 STACK_GROUPS = {
     "Salesforce": {"Salesforce", "Apex", "Flow", "Validation rules", "Lightning Web Components"},
@@ -34,6 +43,13 @@ STACK_GROUPS = {
     "Python": {"Python", "pytest"},
 }
 
+MAX_DECISION_WORDS = 32
+MAX_RESULT_LABEL_WORDS = 6
+MIN_TABLE_COLUMNS = 2
+MIN_TABLE_ROWS = 2
+MIN_BIO_PARAGRAPHS = 2
+PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
+
 
 class ManifestError(ValueError):
     """Raised when portfolio.json is missing a field or names something that does not exist."""
@@ -42,7 +58,7 @@ class ManifestError(ValueError):
 def load_manifest() -> dict:
     try:
         data = json.loads(MANIFEST.read_text())
-        data["lanes"], data["repos"], data["owner"]
+        data["lanes"], data["outcomes"], data["repos"], data["owner"], data["bio"]
     except json.JSONDecodeError as error:
         raise ManifestError(f"portfolio.json is not valid JSON: {error}") from error
     except KeyError as error:
@@ -96,7 +112,124 @@ def load_manifest() -> dict:
                 raise ManifestError(f"{other['repo']}: folded into {entry['repo']}'s card, so set \"site\": false")
     if sorted(pins) != list(range(1, len(pins) + 1)) or len(pins) > 6:
         raise ManifestError(f"pins must be 1..n with n <= 6, got {sorted(pins)}")
+    check_outcomes(data)
+    check_bio(data["bio"])
     return data
+
+
+def filled(value: object) -> bool:
+    """True for text with something in it. Page copy comes straight from the manifest, so a blank would show."""
+    return isinstance(value, str) and bool(value.strip())
+
+
+def check_bio(bio: object) -> None:
+    """The About block and the About page print the bio as it stands, so every part must be real text.
+    The summary is the About page's link preview, so it must be the bio's own opening, word for word."""
+    if not isinstance(bio, dict):
+        raise ManifestError("bio: must be an object with 'summary', 'short' and 'long'")
+    if not filled(bio.get("short")):
+        raise ManifestError("bio: 'short' must be a non-empty string")
+    if not filled(bio.get("summary")):
+        raise ManifestError("bio: 'summary' must be a non-empty string")
+    if not bio["short"].startswith(bio["summary"]):
+        raise ManifestError("bio: 'summary' must be the opening of 'short', word for word")
+    paragraphs = bio.get("long")
+    if not (isinstance(paragraphs, list) and len(paragraphs) >= MIN_BIO_PARAGRAPHS and all(filled(p) for p in paragraphs)):
+        raise ManifestError(f"bio: 'long' must be a list of at least {MIN_BIO_PARAGRAPHS} non-empty paragraphs")
+
+
+def check_outcomes(data: dict) -> None:
+    """The site groups its builds by outcome, so every shown build needs one, every outcome needs a
+    build, and an outcome can lead with only one feature."""
+    ids = []
+    for outcome in data["outcomes"]:
+        for field in ("id", "n", "title"):
+            if not (isinstance(outcome, dict) and filled(outcome.get(field))):
+                raise ManifestError(f"each outcome needs 'id', 'n' and 'title', got {outcome}")
+        if not re.fullmatch(r"[a-z][a-z0-9-]*", outcome["id"]):
+            raise ManifestError(f"outcome id '{outcome['id']}' must be lowercase letters, digits and hyphens")
+        ids.append(outcome["id"])
+    if len(set(ids)) != len(ids):
+        raise ManifestError(f"outcome ids must be unique, got {ids}")
+    features: dict[str, str] = {}
+    for entry in data["repos"]:
+        repo, on_site = entry["repo"], entry.get("site", True)
+        if "outcome" in entry and entry["outcome"] not in ids:
+            raise ManifestError(f"{repo}: unknown outcome '{entry['outcome']}'")
+        if on_site and "outcome" not in entry:
+            raise ManifestError(f"{repo}: shown on the site, so it needs an 'outcome'")
+        if "feature" not in entry:
+            continue
+        if not on_site:
+            raise ManifestError(f"{repo}: a feature build cannot be hidden from the site")
+        check_feature(entry)
+        if entry["outcome"] in features:
+            raise ManifestError(
+                f"{repo}: outcome '{entry['outcome']}' already has a feature, {features[entry['outcome']]}")
+        features[entry["outcome"]] = repo
+    for outcome_id in ids:
+        if not any(r.get("outcome") == outcome_id for r in shown(data)):
+            raise ManifestError(f"outcome '{outcome_id}' has no build shown on the site")
+
+
+def check_feature(entry: dict) -> None:
+    """A feature gets a page of its own, so its extra content has to be complete and short enough to scan."""
+    repo, feature = entry["repo"], entry["feature"]
+    if not isinstance(feature, dict):
+        raise ManifestError(f"{repo}: 'feature' must be an object")
+    if repo == "index":
+        raise ManifestError("a feature's page is named after its repo, so a feature repo cannot be called 'index'")
+    decisions = feature.get("decisions")
+    if not (isinstance(decisions, list) and len(decisions) == 3):
+        raise ManifestError(f"{repo}: a feature needs exactly 3 'decisions'")
+    for decision in decisions:
+        if not (isinstance(decision, dict) and filled(decision.get("lead")) and filled(decision.get("text"))):
+            raise ManifestError(f"{repo}: each decision needs 'lead' and 'text'")
+        if len(decision["text"].split()) > MAX_DECISION_WORDS:
+            raise ManifestError(
+                f"{repo}: decision '{decision['lead']}' runs past {MAX_DECISION_WORDS} words")
+    rollout = feature.get("rollout")
+    if not (isinstance(rollout, list) and 3 <= len(rollout) <= 5 and all(filled(line) for line in rollout)):
+        raise ManifestError(f"{repo}: a feature needs 3 to 5 'rollout' lines")
+    for field in ("rollout_label", "results_label"):
+        check_optional_label(repo, feature, field)
+    if "results" in feature:
+        check_results(repo, feature["results"])
+    if "table" in feature:
+        check_table(repo, feature["table"])
+
+
+def check_optional_label(repo: str, feature: dict, field: str) -> None:
+    """A label a feature may override. Leaving it out is fine; a blank one would print an empty heading."""
+    if field in feature and not filled(feature[field]):
+        raise ManifestError(f"{repo}: '{field}' must be a non-empty string")
+
+
+def check_table(repo: str, table: object) -> None:
+    """A table exhibit is copied from the build's README, so it has to arrive as a complete grid:
+    a label, column heads, and rows that each fill every column."""
+    if not (isinstance(table, dict) and filled(table.get("label"))):
+        raise ManifestError(f"{repo}: 'table' must be an object with a 'label'")
+    columns, rows = table.get("columns"), table.get("rows")
+    if not (isinstance(columns, list) and len(columns) >= MIN_TABLE_COLUMNS and all(filled(c) for c in columns)):
+        raise ManifestError(f"{repo}: 'table' needs at least {MIN_TABLE_COLUMNS} 'columns', each a non-empty string")
+    if not (isinstance(rows, list) and len(rows) >= MIN_TABLE_ROWS):
+        raise ManifestError(f"{repo}: 'table' needs at least {MIN_TABLE_ROWS} 'rows'")
+    for row in rows:
+        if not (isinstance(row, list) and len(row) == len(columns) and all(filled(cell) for cell in row)):
+            raise ManifestError(f"{repo}: each table row needs {len(columns)} non-empty strings, got {row}")
+
+
+def check_results(repo: str, results: object) -> None:
+    """Results are figures the repo's own README states, shown large, so each needs a value and a short label."""
+    if not (isinstance(results, list) and 1 <= len(results) <= 3):
+        raise ManifestError(f"{repo}: 'results' must hold 1 to 3 figures")
+    for result in results:
+        if not (isinstance(result, dict) and filled(result.get("value")) and filled(result.get("label"))):
+            raise ManifestError(f"{repo}: each result needs 'value' and 'label'")
+        if len(result["label"].split()) > MAX_RESULT_LABEL_WORDS:
+            raise ManifestError(
+                f"{repo}: result label '{result['label']}' runs past {MAX_RESULT_LABEL_WORDS} words")
 
 
 def is_live(entry: dict) -> bool:
@@ -190,28 +323,83 @@ def folded(entry: dict, by_repo: dict[str, dict]) -> list[tuple[dict, str]]:
     return [(by_repo[o["repo"]], o["label"]) for o in entry.get("also", [])]
 
 
-def card_html(owner: str, entry: dict, pin_total: int, by_repo: dict[str, dict] | None = None) -> str:
-    """One build as a report-style card: question, answer, a facts table, numbered exhibits.
+class Exhibit(NamedTuple):
+    """One picture on a card: the build it comes from, its file, and how the card describes it."""
+    entry: dict
+    source: Path
+    kind: str
+    caption: str
+    origin: str
 
-    A card can fold in other builds ("also"): their screenshots, live demos and code links all
-    stay on the card, so merging twins never loses a visual or a demo."""
-    extras = folded(entry, by_repo or {})
-    family = [entry] + [twin for twin, _ in extras]
+
+def png_size(source: Path) -> tuple[int, int]:
+    """Pixel width and height from the PNG's IHDR header, so every exhibit <img> reserves its
+    space before the picture loads and the cards do not jump."""
+    try:
+        with source.open("rb") as handle:
+            header = handle.read(24)
+    except OSError as error:
+        raise ManifestError(f"{source.relative_to(ROOT)}: cannot be read: {error}") from error
+    if len(header) == 24 and header.startswith(PNG_SIGNATURE) and header[12:16] == b"IHDR":
+        width, height = struct.unpack(">II", header[16:24])
+        if width and height:
+            return width, height
+    raise ManifestError(f"{source.relative_to(ROOT)}: not a readable PNG")
+
+
+def exhibits(entry: dict, extras: list[tuple[dict, str]]) -> list[Exhibit]:
+    """Every picture on a card: the build's own, then each folded twin's with the twin's label in
+    its caption, so merging twins never loses a visual."""
+    found = [Exhibit(entry, *visual) for visual in visuals(entry)]
+    for twin, label in extras:
+        found += [Exhibit(twin, source, kind, f"{label}: {caption}", origin)
+                  for source, kind, caption, origin in visuals(twin)]
+    return found
+
+
+def shot_html(title: str, number: int, exhibit: Exhibit) -> str:
+    """One numbered exhibit as a link to the full-size picture. assets/viewer.js opens it in place;
+    without JavaScript it is still an ordinary link."""
+    target = esc(visual_target(exhibit.entry, exhibit.source))
+    width, height = png_size(exhibit.source)
+    return (
+        f'<a class="shot" href="assets/img/{target}"><span class="label">Exhibit {number}</span>'
+        f"<strong>{esc(exhibit.caption)}</strong>"
+        f'<img src="assets/img/{target}" width="{width}" height="{height}" loading="lazy" '
+        f'alt="{esc(title)}: {esc(exhibit.caption)}.">'
+        f'<span class="src">Source: {exhibit.kind.lower()} {esc(exhibit.origin)}</span></a>'
+    )
+
+
+def numbered_shots(title: str, found: list[Exhibit]) -> list[str]:
+    """Exhibits as links, numbered in the order given, so the viewer's Previous and Next follow the page."""
+    return [shot_html(title, number, exhibit) for number, exhibit in enumerate(found, start=1)]
+
+
+def more_html(shots: list[str]) -> str:
+    """Exhibits past the first sit behind one disclosure, so a card stays short until the reader asks."""
+    noun = "exhibit" if len(shots) == 1 else "exhibits"
+    return f'<details class="more"><summary>{len(shots)} more {noun}</summary>{"".join(shots)}</details>'
+
+
+def filter_attrs(family: list[dict]) -> str:
+    """The data-* attributes assets/filter.js matches on. A card that folds in a twin matches for either build."""
     attrs = {
         "data-stack": " ".join(sorted({slug(g) for e in family for g in stack_groups(e)})),
         "data-sector": " ".join(sorted({slug(s) for e in family for s in e["sector"]})),
-        "data-pinned": "yes" if "pin" in entry else "no",
         "data-demo": "yes" if any(is_live(e) for e in family) else "no",
     }
-    attr_text = " ".join(f'{k}="{esc(v)}"' for k, v in attrs.items())
-    parts = [f'<article class="card" {attr_text}>', '  <div class="body">']
-    pinned = (
-        f'<span class="pinned">Pinned · {entry["pin"]:02d} of {pin_total:02d}</span>' if "pin" in entry else ""
-    )
-    parts.append(f'    <div class="over"><span class="repo">{esc(entry["repo"])}</span>{pinned}</div>')
-    parts.append(f'    <h4>{esc(entry["title"])}</h4>')
-    parts.append(f'    <span class="k">The question</span><p class="q">{esc(entry["question"])}</p>')
-    parts.append(f'    <span class="k">What it shows</span><p class="what">{esc(entry["what"])}</p>')
+    return " ".join(f'{k}="{esc(v)}"' for k, v in attrs.items())
+
+
+def card_tests(entry: dict, extras: list[tuple[dict, str]]) -> int:
+    """The tests a card states: the build's own plus every folded twin's. The page total adds these up,
+    so the figure at the top always equals the cards below it."""
+    return entry.get("tests", 0) + sum(twin.get("tests", 0) for twin, _ in extras)
+
+
+def facts_html(entry: dict, extras: list[tuple[dict, str]]) -> str:
+    """The facts table: status, what it is built with, each folded twin, and the test evidence."""
     rows = [
         ("Status", f'<strong>{esc(entry["status"])}</strong>. {esc(entry["status_note"])}'),
         ("Built with", esc(", ".join(stack_display(entry)))),
@@ -219,24 +407,17 @@ def card_html(owner: str, entry: dict, pin_total: int, by_repo: dict[str, dict] 
     for twin, label in extras:
         rows.append(("Also built", f'<strong>{esc(label)}</strong>. {esc(", ".join(stack_display(twin)))}. '
                                    f'{esc(twin["status_note"])}'))
-    tests = sum(e.get("tests", 0) for e in family)
-    evidence = evidence_line({**entry, "tests": tests})
+    evidence = evidence_line({**entry, "tests": card_tests(entry, extras)})
     if evidence:
         rows.append(("Evidence", esc(evidence)))
     facts = "".join(f"<dt>{label}</dt><dd>{value}</dd>" for label, value in rows)
-    parts.append(f'    <dl class="facts">{facts}</dl>')
-    exhibits = [(entry, source, kind, caption, origin) for source, kind, caption, origin in visuals(entry)]
-    for twin, label in extras:
-        exhibits += [(twin, source, kind, f"{label}: {caption}", origin) for source, kind, caption, origin in visuals(twin)]
-    for number, (owner_entry, source, kind, caption, origin) in enumerate(exhibits, start=1):
-        target = visual_target(owner_entry, source)
-        parts.append(
-            f'    <a class="shot" href="assets/img/{esc(target)}"><span class="label">Exhibit {number}</span>'
-            f"<strong>{esc(caption)}</strong>"
-            f'<img src="assets/img/{esc(target)}" loading="lazy" alt="{esc(entry["title"])}: {esc(caption)}.">'
-            f'<span class="src">Source: {kind.lower()} {esc(origin)}</span></a>'
-        )
-    links = []
+    return f'<dl class="facts">{facts}</dl>'
+
+
+def links_html(owner: str, entry: dict, extras: list[tuple[dict, str]], first: str = "") -> str:
+    """Live demos first, then code, for the build and every folded twin, so merging twins never loses a link.
+    'first' is a link that goes ahead of them all: a feature summary's way to its own page."""
+    links = [first] if first else []
     url = demo_url(owner, entry)
     if url:
         links.append(f'<a class="btn live" href="{esc(url)}">{esc(entry.get("demo_label", "Try it live"))}</a>')
@@ -247,10 +428,276 @@ def card_html(owner: str, entry: dict, pin_total: int, by_repo: dict[str, dict] 
     links.append(f'<a class="btn" href="{esc(repo_url(owner, entry["repo"]))}">View the code</a>')
     for twin, label in extras:
         links.append(f'<a class="btn" href="{esc(repo_url(owner, twin["repo"]))}">Code: {esc(label)}</a>')
-    parts.append(f'    <div class="links">{"".join(links)}</div>')
-    parts.append("  </div>")
-    parts.append("</article>")
+    return f'<div class="links">{"".join(links)}</div>'
+
+
+def card_html(owner: str, entry: dict, by_repo: dict[str, dict]) -> str:
+    """One build as a report-style card: question, answer, a facts table, numbered exhibits.
+
+    A card can fold in other builds ("also"): their screenshots, live demos and code links all
+    stay on the card, so merging twins never loses a visual or a demo."""
+    extras = folded(entry, by_repo)
+    family = [entry] + [twin for twin, _ in extras]
+    shots = numbered_shots(entry["title"], exhibits(entry, extras))
+    parts = [
+        f'<article id="card-{entry["repo"]}" class="card" {filter_attrs(family)}>',
+        '  <div class="body">',
+        '    <div class="text">',
+        f'    <div class="over"><span class="repo">{esc(entry["repo"])}</span></div>',
+        f'    <h4>{esc(entry["title"])}</h4>',
+        f'    <span class="k">The question</span><p class="q">{esc(entry["question"])}</p>',
+        f'    <span class="k">What it shows</span><p class="what">{esc(entry["what"])}</p>',
+        f"    {facts_html(entry, extras)}",
+        "    </div>",
+    ]
+    if shots:
+        parts.append('    <div class="exhibits">')
+        parts.append(f"      {shots[0]}")
+        if len(shots) > 1:
+            parts.append(f"      {more_html(shots[1:])}")
+        parts.append("    </div>")
+    parts += [f"    {links_html(owner, entry, extras)}", "  </div>", "</article>"]
     return "\n".join(parts)
+
+
+def feature_order(found: list[Exhibit]) -> tuple[list[Exhibit], list[Exhibit], list[Exhibit]]:
+    """Split a feature's exhibits for its own page into the one shown large, the how-it-works diagram
+    shown at full width, and the rest. Exhibits are numbered in this order, so the viewer's Previous
+    and Next follow the page."""
+    lead, later = found[:1], found[1:]
+    diagram = [exhibit for exhibit in later if exhibit.kind == "Diagram"][:1]
+    rest = [exhibit for exhibit in later if exhibit not in diagram]
+    return lead, diagram, rest
+
+
+def summary_exhibit(found: list[Exhibit]) -> list[Exhibit]:
+    """The one picture a feature summary leads with: the how-it-works diagram, or the first exhibit
+    when a build has no diagram. A list, so a build with no pictures shows none."""
+    diagrams = [exhibit for exhibit in found if exhibit.kind == "Diagram"]
+    return (diagrams or found)[:1]
+
+
+def page_name(entry: dict) -> str:
+    """A feature build's own page sits at the site root, named after its repo."""
+    return f"{entry['repo']}.html"
+
+
+def label_html(text: str, tag: str) -> str:
+    """The small label over a section. On a build page it is an h2, so the page has an outline a screen
+    reader can step through; inside a home page card, which already sits under headings, it is a span."""
+    return f'<{tag} class="k">{esc(text)}</{tag}>'
+
+
+def ask_html(entry: dict, tag: str = "span") -> str:
+    """The decision a feature build answers. The summary and the build page both lead with it."""
+    return f'<div class="ask">{label_html("The decision", tag)}<p class="q">{esc(entry["question"])}</p></div>'
+
+
+def built_html(entry: dict, tag: str = "span") -> str:
+    """What was built, under its label. The summary and the build page wrap it differently."""
+    return f'{label_html("What I built", tag)}<p class="what">{esc(entry["what"])}</p>'
+
+
+def results_html(feature: dict, tag: str = "span") -> str:
+    """The figures the build's README states, set large near the top of a feature. 'results_label' names
+    the README section they come from when they describe the build itself and not a sample run."""
+    label = feature.get("results_label", "From the sample run")
+    figures = "".join(
+        f'<div><dt>{esc(result["label"])}</dt><dd>{esc(result["value"])}</dd></div>'
+        for result in feature["results"]
+    )
+    return f'<div class="figures">{label_html(label, tag)}<dl class="results">{figures}</dl></div>'
+
+
+def decisions_html(feature: dict) -> str:
+    """Three design decisions as a numbered list; the stylesheet draws the numbers."""
+    items = "".join(
+        f'<li><strong>{esc(decision["lead"])}</strong> <span>{esc(decision["text"])}</span></li>'
+        for decision in feature["decisions"]
+    )
+    return f'<div>{label_html("Design decisions", "h2")}<ol class="decisions">{items}</ol></div>'
+
+
+def rollout_html(feature: dict) -> str:
+    """What the sample build leaves for a rollout. 'rollout_label' names the section of the repo's own
+    docs the lines come from when it has no rollout list, so the heading never claims more than its source."""
+    label = feature.get("rollout_label", "What a rollout adds")
+    items = "".join(f"<li>{esc(line)}</li>" for line in feature["rollout"])
+    return f'<div class="rollout">{label_html(label, "h2")}<ul>{items}</ul></div>'
+
+
+def table_row_html(row: list[str]) -> str:
+    """One table row: the first cell names it, the rest are its figures. A row whose figures are all
+    zero is the proof that nothing is left over, so it is marked for the stylesheet to set apart."""
+    marker = ' class="nil"' if all(cell == "0" for cell in row[1:]) else ""
+    cells = "".join(f"<td>{esc(cell)}</td>" for cell in row[1:])
+    return f'<tr{marker}><th scope="row">{esc(row[0])}</th>{cells}</tr>'
+
+
+def table_html(entry: dict) -> str:
+    """The table a build's README states, as a real table so it can be read by row and column. The
+    last row is the total the others bridge to, so it goes in the footer. The wrapper scrolls sideways
+    on a narrow screen, and takes focus so a keyboard can scroll it too."""
+    table = entry["feature"]["table"]
+    caption_id = f"table-{entry['repo']}"
+    heads = "".join(f'<th scope="col">{esc(column)}</th>' for column in table["columns"])
+    body = "".join(table_row_html(row) for row in table["rows"][:-1])
+    return (
+        f'<div class="tabled"><div class="scroll" role="region" aria-labelledby="{caption_id}" tabindex="0">'
+        f'<table><caption id="{caption_id}">{esc(table["label"])}</caption>'
+        f"<thead><tr>{heads}</tr></thead><tbody>{body}</tbody>"
+        f'<tfoot>{table_row_html(table["rows"][-1])}</tfoot></table></div>'
+        '<p class="src">Source: repo README</p></div>'
+    )
+
+
+def gallery_html(shots: list[str]) -> str:
+    """The exhibits a build page has not shown yet, all open in a grid. One on its own is marked, so
+    the stylesheet can sit it beside the rollout panel and not leave half a row empty."""
+    classes = "gallery solo" if len(shots) == 1 else "gallery"
+    return f'<div class="{classes}">{label_html("Evidence", "h2")}<div class="shots">{"".join(shots)}</div></div>'
+
+
+def feature_html(owner: str, entry: dict, by_repo: dict[str, dict], flip: bool) -> str:
+    """The build an outcome leads with, as a summary: the decision, the figures, what was built, the
+    facts and the how-it-works diagram. The depth (design decisions, every other exhibit, the rollout)
+    is on the build's own page, which the title and the first button open.
+
+    It stays an <article class="card"> so the filters and the exhibit viewer treat it like any other
+    build. 'flip' mirrors the two columns, so consecutive outcomes do not look alike."""
+    feature = entry["feature"]
+    extras = folded(entry, by_repo)
+    family = [entry] + [twin for twin, _ in extras]
+    shots = numbered_shots(entry["title"], summary_exhibit(exhibits(entry, extras)))
+    page = esc(page_name(entry))
+    classes = "card feature flip" if flip else "card feature"
+    parts = [
+        f'<article id="card-{entry["repo"]}" class="{classes}" {filter_attrs(family)}>',
+        '  <div class="body">',
+        '    <header class="intro">',
+        f'      <div class="over"><span class="repo">{esc(entry["repo"])}</span></div>',
+        f'      <h4><a href="{page}">{esc(entry["title"])}</a></h4>',
+        "    </header>",
+        f"    {ask_html(entry)}",
+    ]
+    if "results" in feature:
+        parts.append(f"    {results_html(feature)}")
+    parts += [f'    <div class="built">{built_html(entry)}</div>', f"    {facts_html(entry, extras)}"]
+    parts += [f'    <div class="lead">{shot}</div>' for shot in shots]
+    read = f'<a class="btn solid" href="{page}">Read the build</a>'
+    parts += [f"    {links_html(owner, entry, extras, first=read)}", "  </div>", "</article>"]
+    return "\n".join(parts)
+
+
+def page_intro_html(entry: dict, outcome: dict) -> str:
+    """The band a build page opens with: the way back, the outcome the build belongs to, the title as
+    the page's one h1, then the decision beside the figures."""
+    feature = entry["feature"]
+    brief = ask_html(entry, "h2") + (results_html(feature, "h2") if "results" in feature else "")
+    return "\n".join([
+        '  <header class="build-head">',
+        '    <div class="wrap">',
+        '      <nav class="trail" aria-label="Breadcrumb">',
+        '        <a class="back" href="index.html#work">All work</a>',
+        f'        <a class="group" href="index.html#outcome-{outcome["id"]}">'
+        f'<span class="n">{esc(outcome["n"])}</span><span class="t">{esc(outcome["title"])}</span></a>',
+        "      </nav>",
+        f'      <h1>{esc(entry["title"])}</h1>',
+        f'      <div class="brief">{brief}</div>',
+        "    </div>",
+        "  </header>",
+    ])
+
+
+def page_article_html(owner: str, entry: dict, by_repo: dict[str, dict], outcome: dict) -> str:
+    """One feature build in depth: what was built beside its first exhibit, the design decisions, the
+    how-it-works diagram, the README table, every other exhibit, the rollout and the links.
+
+    All of it sits in one <article class="card">, because assets/viewer.js steps through the exhibits
+    of the card a picture belongs to."""
+    feature = entry["feature"]
+    extras = folded(entry, by_repo)
+    lead, diagram, rest = feature_order(exhibits(entry, extras))
+    shots = numbered_shots(entry["title"], lead + diagram + rest)
+    shown_first = len(lead) + len(diagram)
+    parts = [
+        '<article class="card build">',
+        page_intro_html(entry, outcome),
+        '  <div class="sheet">',
+        '    <div class="wrap">',
+        '      <div class="overview">',
+        f'        <div class="text">{built_html(entry, "h2")}{facts_html(entry, extras)}</div>',
+    ]
+    parts += [f'        <div class="exhibits">{shot}</div>' for shot in shots[:len(lead)]]
+    parts += ["      </div>", f"      {decisions_html(feature)}"]
+    parts += [f'      <div>{shot}</div>' for shot in shots[len(lead):shown_first]]
+    if "table" in feature:
+        parts.append(f"      {table_html(entry)}")
+    if rest:
+        parts.append(f"      {gallery_html(shots[shown_first:])}")
+    parts += [f"      {rollout_html(feature)}", f"      {links_html(owner, entry, extras)}",
+              "    </div>", "  </div>", "</article>"]
+    return "\n".join(parts)
+
+
+def pager_link(side: str, label: str, build: dict) -> str:
+    """One step of the pager: which way it goes, and the title of the build it opens."""
+    return (f'<a class="{side}" href="{esc(page_name(build))}"><span class="label">{label}</span>'
+            f'<strong>{esc(build["title"])}</strong></a>')
+
+
+def pager_html(builds: list[dict], position: int) -> str:
+    """The way on from a build page: the feature builds either side of this one, in outcome order,
+    and back to all work. The order wraps at both ends, so every page offers both directions."""
+    links = ['<a class="all btn" href="index.html#work">All work</a>']
+    if len(builds) > 1:
+        previous, following = builds[position - 1], builds[(position + 1) % len(builds)]
+        links = [pager_link("prev", "Previous build", previous), *links, pager_link("next", "Next build", following)]
+    return f'<nav class="pager" aria-label="Builds"><div class="wrap">{"".join(links)}</div></nav>'
+
+
+def preview_meta() -> str:
+    """The link-preview tags every page shares. The size is read from the image itself, so the tags
+    cannot drift from the file, and a missing image stops the build."""
+    width, height = png_size(SITE / PREVIEW_IMAGE)
+    return "\n".join([
+        '<meta property="og:type" content="website">',
+        f'<meta property="og:image" content="{SITE_URL}/{PREVIEW_IMAGE}">',
+        f'<meta property="og:image:width" content="{width}">',
+        f'<meta property="og:image:height" content="{height}">',
+        '<meta name="twitter:card" content="summary_large_image">',
+    ])
+
+
+def head_html(title: str, summary: str, page: str, share_title: str | None = None) -> str:
+    """The head tags that differ from page to page: the title, the address, and a link preview
+    that carries the page's own summary. A shared link shows the page title unless the page
+    names a share title that reads better on its own."""
+    url = f"{SITE_URL}/{page}"
+    title, summary, share_title = esc(title), esc(summary), esc(share_title or title)
+    return "\n".join([
+        f"<title>{title} | Andrea K. Cook</title>",
+        f'<meta name="description" content="{summary}">',
+        f'<link rel="canonical" href="{url}">',
+        f'<meta property="og:title" content="{share_title}">',
+        f'<meta property="og:description" content="{summary}">',
+        f'<meta property="og:url" content="{url}">',
+        preview_meta(),
+    ])
+
+
+def page_head_html(entry: dict) -> str:
+    """A build page's link preview carries the build's question."""
+    return head_html(entry["title"], entry["question"], page_name(entry))
+
+
+def home_block(index_text: str, tag: str, css_class: str) -> str:
+    """The top bar and the footer are written by hand once, on the home page. Build pages reuse them
+    with the in-page links pointed back at the home page, so the two can never drift apart."""
+    found = re.search(rf'<{tag} class="{css_class}">.*?</{tag}>', index_text, re.S)
+    if not found:
+        raise ManifestError(f'index.html: no <{tag} class="{css_class}"> to reuse on the build pages')
+    return found.group(0).replace('href="#', 'href="index.html#')
 
 
 def shown(data: dict) -> list[dict]:
@@ -259,33 +706,61 @@ def shown(data: dict) -> list[dict]:
     return [r for r in data["repos"] if r.get("site", True)]
 
 
+def plural(count: int, noun: str) -> str:
+    return noun if count == 1 else f"{noun}s"
+
+
+def outcome_builds(data: dict, outcome_id: str) -> list[dict]:
+    """An outcome's builds in page order: its feature first, then the rest, most finished status first."""
+    builds = [r for r in shown(data) if r["outcome"] == outcome_id]
+    return sorted(builds, key=lambda r: ("feature" not in r, STATUS_LABELS.index(r["status"]), r["title"]))
+
+
+def outcome_html(owner: str, outcome: dict, builds: list[dict], by_repo: dict[str, dict], alternate: bool) -> str:
+    """One outcome as a group of work: its title, a summary of its feature build, then its other
+    builds as cards. Every second group sits on a sand band with its feature mirrored, so the groups
+    do not all look the same."""
+    cards = [build for build in builds if "feature" not in build]
+    block = [
+        f'<div class="outcome{" band" if alternate else ""}" id="outcome-{outcome["id"]}">',
+        '  <div class="wrap">',
+        '    <header class="outcome-head">',
+        f'      <span class="num" aria-hidden="true">{esc(outcome["n"])}</span>',
+        f'      <h3>{esc(outcome["title"])}</h3>',
+        f'      <span class="tally">{len(builds)} {plural(len(builds), "build")}</span>',
+        "    </header>",
+    ]
+    block += [feature_html(owner, build, by_repo, flip=alternate) for build in builds if "feature" in build]
+    if cards:
+        block.append('    <div class="cards">')
+        block += [card_html(owner, build, by_repo) for build in cards]
+        block.append("    </div>")
+    block += ["  </div>", "</div>"]
+    return "\n".join(block)
+
+
 def build_site_blocks(data: dict) -> dict[str, str]:
     owner = data["owner"]
     repos = shown(data)
-    by_lane = {lane["id"]: [r for r in repos if r["lane"] == lane["id"]] for lane in data["lanes"]}
-    total_tests = sum(r.get("tests", 0) for r in repos)
+    by_repo = {r["repo"]: r for r in data["repos"]}
+    grouped = [(outcome, outcome_builds(data, outcome["id"])) for outcome in data["outcomes"]]
+    total_tests = sum(card_tests(r, folded(r, by_repo)) for r in repos)
     demos = sum(1 for r in repos if is_live(r))
 
-    facts = (
-        f'<li><b>{len(repos)}</b><span>Working repos</span></li>\n'
-        f'<li><b>{demos}</b><span>Live demos</span></li>\n'
-        f'<li><b>{total_tests:,}</b><span>Automated tests</span></li>'
+    evidence = "\n".join(
+        f"<li><b>{count:,}</b> {label}</li>"
+        for count, label in (
+            (len(repos), f'{plural(len(repos), "build")} you can open'),
+            (demos, plural(demos, "live demo")),
+            (total_tests, plural(total_tests, "automated test")),
+        )
     )
 
-    seat_items = []
-    for lane in data["lanes"]:
-        count = len(by_lane[lane["id"]])
-        label = f"{count} repo{'s' if count != 1 else ''}" if count else "Coming next"
-        seat_items.append(
-            f'<li><a href="#lane-{lane["id"]}"><span class="n">{lane["n"]}</span>'
-            f'<span class="t">{esc(lane["title"])}</span><span class="c">{label}</span></a></li>'
-        )
-
-    pinned = sorted((r for r in repos if "pin" in r), key=lambda r: r["pin"])
-    pin_items = "\n".join(
-        f'<li><a href="#card-{r["repo"]}"><span class="n">{r["pin"]:02d}</span>'
-        f'<span class="t">{esc(r["title"])}</span><span class="c">{esc(r["question"])}</span></a></li>'
-        for r in pinned
+    outcome_items = "\n".join(
+        f'<li><a href="#outcome-{outcome["id"]}"><span class="n">{esc(outcome["n"])}</span>'
+        f'<span class="t">{esc(outcome["title"])}</span>'
+        f'<span class="c">{len(builds)} {plural(len(builds), "build")}</span></a></li>'
+        for outcome, builds in grouped
     )
 
     stack_chips = "".join(
@@ -300,35 +775,19 @@ def build_site_blocks(data: dict) -> dict[str, str]:
     filters = (
         '<div class="filters" role="group" aria-label="Filter the builds">\n'
         '  <div class="row"><span class="label">Show</span>'
-        '<button type="button" class="chip" data-filter="pinned" data-value="yes" aria-pressed="false">Pinned</button>'
         '<button type="button" class="chip" data-filter="demo" data-value="yes" aria-pressed="false">Live demo</button></div>\n'
         f'  <div class="row"><span class="label">Stack</span>{stack_chips}</div>\n'
         f'  <div class="row"><span class="label">Sector</span>{sector_chips}</div>\n'
         '  <p class="count" aria-live="polite"></p>\n'
+        '  <div class="empty" hidden><p>No builds match.</p>'
+        '<button type="button" class="clear">Clear filters</button></div>\n'
         '</div>'
     )
 
-    lanes_html = []
-    pin_total = sum(1 for r in repos if "pin" in r)
-    for lane in data["lanes"]:
-        items = sorted(by_lane[lane["id"]], key=lambda r: (r.get("pin", 99), r["title"]))
-        block = [
-            f'<div class="lane" id="lane-{lane["id"]}">',
-            '  <div class="lane-head">',
-            f'    <div class="num" aria-hidden="true">{lane["n"]}</div>',
-            f'    <div><h3>{esc(lane["title"])}</h3>',
-            f'    <p>{esc(lane["blurb"])}</p></div>',
-            "  </div>",
-        ]
-        if items:
-            block.append('  <div class="cards">')
-            for entry in items:
-                block.append(card_html(owner, entry, pin_total, {r["repo"]: r for r in data["repos"]}).replace('<article class="card"', f'<article id="card-{entry["repo"]}" class="card"', 1))
-            block.append("  </div>")
-        elif lane.get("next"):
-            block.append(f'  <div class="next"><span class="label">Coming next</span><p>{lane["next"]}</p></div>')
-        block.append("</div>")
-        lanes_html.append("\n".join(block))
+    work = "\n\n".join(
+        outcome_html(owner, outcome, builds, by_repo, alternate=position % 2 == 1)
+        for position, (outcome, builds) in enumerate(grouped)
+    )
 
     all_stack = []
     for r in repos:
@@ -338,13 +797,68 @@ def build_site_blocks(data: dict) -> dict[str, str]:
     stack_list = "".join(f"<li>{esc(s)}</li>" for s in all_stack)
 
     return {
-        "facts": facts,
-        "seatmap": "\n".join(seat_items),
-        "pins": pin_items,
+        "preview": preview_meta(),
+        "about": "\n".join([
+            f'        <p class="story">{esc(data["bio"]["short"])}</p>',
+            f'        <p class="full"><a class="btn" href="{ABOUT_PAGE}">Full bio</a></p>',
+        ]),
+        "evidence": evidence,
+        "outcomes": outcome_items,
         "filters": filters,
-        "lanes": "\n\n".join(lanes_html),
+        "work": work,
         "stack": stack_list,
     }
+
+
+def feature_builds(data: dict) -> list[tuple[dict, dict]]:
+    """Every feature build with its outcome, in outcome order: the order the build pages step through."""
+    return [(build, outcome) for outcome in data["outcomes"]
+            for build in outcome_builds(data, outcome["id"]) if "feature" in build]
+
+
+def read_shell(shell: Path) -> str:
+    try:
+        return shell.read_text()
+    except OSError as error:
+        raise ManifestError(f"{shell.relative_to(SITE)}: cannot be read: {error}") from error
+
+
+def shared_blocks(index_text: str) -> dict[str, str]:
+    """The top bar and the footer every other page borrows from the home page."""
+    return {"top": home_block(index_text, "header", "top"), "foot": home_block(index_text, "footer", "foot dark")}
+
+
+def about_page(data: dict, index_text: str) -> dict[Path, str]:
+    """The About page: the shell in _templates/about-page.html with the long bio from the manifest,
+    under the same top bar and footer as every other page. A shared link shows her name over the
+    bio's opening sentence."""
+    bio = data["bio"]
+    blocks = {
+        "head": head_html("About", bio["summary"], ABOUT_PAGE, share_title="Andrea K. Cook"),
+        **shared_blocks(index_text),
+        "bio": "\n".join(f"      <p>{esc(paragraph)}</p>" for paragraph in bio["long"]),
+    }
+    return {SITE / ABOUT_PAGE: replace_blocks(read_shell(ABOUT_SHELL), blocks, ABOUT_SHELL.name)}
+
+
+def build_pages(data: dict, index_text: str) -> dict[Path, str]:
+    """One whole page per feature build: the shell in _templates/build-page.html with its blocks
+    filled. The card and exhibit pieces are the ones the home page uses, so the two cannot disagree."""
+    shell = read_shell(PAGE_SHELL)
+    owner = data["owner"]
+    by_repo = {r["repo"]: r for r in data["repos"]}
+    features = feature_builds(data)
+    builds = [build for build, _ in features]
+    shared = shared_blocks(index_text)
+    pages: dict[Path, str] = {}
+    for position, (build, outcome) in enumerate(features):
+        blocks = {
+            "head": page_head_html(build),
+            **shared,
+            "build": page_article_html(owner, build, by_repo, outcome) + "\n" + pager_html(builds, position),
+        }
+        pages[SITE / page_name(build)] = replace_blocks(shell, blocks, PAGE_SHELL.name)
+    return pages
 
 
 def replace_blocks(text: str, blocks: dict[str, str], where: str) -> str:
@@ -446,6 +960,8 @@ def plan_writes(data: dict) -> dict[Path, str]:
     writes: dict[Path, str] = {}
     index = SITE / "index.html"
     writes[index] = replace_blocks(index.read_text(), build_site_blocks(data), "index.html")
+    writes.update(build_pages(data, writes[index]))
+    writes.update(about_page(data, writes[index]))
     writes[ROOT / owner / "README.md"] = profile_readme(data)
     for entry in data["repos"]:
         readme = ROOT / entry["repo"] / "README.md"

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<!-- A build page. scripts/build.py fills the gen blocks of _templates/build-page.html from
+     portfolio.json and writes one page per feature build. Change the shell or the manifest and
+     run the build; a change made to a generated page is overwritten. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- gen:head -->
+<title>Monthly Report Autopilot | Andrea K. Cook</title>
+<meta name="description" content="What if the monthly report built itself, and your team just checked it?">
+<link rel="canonical" href="https://andreakcook.com/monthly-report-autopilot.html">
+<meta property="og:title" content="Monthly Report Autopilot">
+<meta property="og:description" content="What if the monthly report built itself, and your team just checked it?">
+<meta property="og:url" content="https://andreakcook.com/monthly-report-autopilot.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://andreakcook.com/assets/img/og-portfolio.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /gen:head -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Sora:wght@600;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- gen:top -->
+<header class="top">
+  <div class="wrap">
+    <a class="name" href="index.html#top">Andrea K. Cook</a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="index.html#work">Work</a></li>
+        <li><a href="index.html#approach">How I work</a></li>
+        <li><a href="index.html#about">About</a></li>
+      </ul>
+    </nav>
+    <nav class="reach" aria-label="Contact">
+      <ul>
+        <li><a href="mailto:hello@andreakcook.com">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/andreakcook">LinkedIn</a></li>
+        <li><a href="https://github.com/andreakcook">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<!-- /gen:top -->
+
+<main id="main">
+
+<!-- gen:build -->
+<article class="card build">
+  <header class="build-head">
+    <div class="wrap">
+      <nav class="trail" aria-label="Breadcrumb">
+        <a class="back" href="index.html#work">All work</a>
+        <a class="group" href="index.html#outcome-foresight"><span class="n">02</span><span class="t">A leader who can see what&#x27;s coming</span></a>
+      </nav>
+      <h1>Monthly Report Autopilot</h1>
+      <div class="brief"><div class="ask"><h2 class="k">The decision</h2><p class="q">What if the monthly report built itself, and your team just checked it?</p></div><div class="figures"><h2 class="k">From the sample run</h2><dl class="results"><div><dt>Households served, up 75 from September</dt><dd>581</dd></div><div><dt>New households, up 27</dt><dd>61</dd></div><div><dt>Files read. Every file ties.</dt><dd>7</dd></div></dl></div></div>
+    </div>
+  </header>
+  <div class="sheet">
+    <div class="wrap">
+      <div class="overview">
+        <div class="text"><h2 class="k">What I built</h2><p class="what">Six months of messy Excel exports (renamed columns, a re-sent file, overlapping dates, text where numbers belong) cleaned by one set of Power Query rules, tied to each file&#x27;s own totals, and refreshed on a schedule into a two-page Power BI report that leads with wins.</p><dl class="facts"><dt>Status</dt><dd><strong>Working demo</strong>. Live in the Power BI service on sample data, refresh verified against the tests; no public Power BI link</dd><dt>Built with</dt><dd>Power BI, Power Query, DAX, SharePoint, Python</dd><dt>Evidence</dt><dd>45 automated tests</dd></dl></div>
+        <div class="exhibits"><a class="shot" href="assets/img/vis-monthly-report-autopilot-powerbi-01-monthly-summary.png"><span class="label">Exhibit 1</span><strong>Power BI, Monthly Summary: wins first, each program against its target</strong><img src="assets/img/vis-monthly-report-autopilot-powerbi-01-monthly-summary.png" width="744" height="428" loading="lazy" alt="Monthly Report Autopilot: Power BI, Monthly Summary: wins first, each program against its target."><span class="src">Source: screenshot from the live Power BI report, sample data</span></a></div>
+      </div>
+      <div><h2 class="k">Design decisions</h2><ol class="decisions"><li><strong>Wins first, and the why from people.</strong> <span>The data shows where a number moved; program leads say why, in their words. Trade-off: one more sheet to keep.</span></li><li><strong>Every file ties to its own footer, on the report.</strong> <span>The review starts from one line instead of re-adding columns. Trade-off: an export with no footer shows as &quot;check this file&quot;.</span></li><li><strong>A SharePoint folder, named by two parameters.</strong> <span>Scheduled refresh needs no gateway, and moving the build to an organization&#x27;s own files is a parameter change. Trade-off: one sign-in on the first refresh.</span></li></ol></div>
+      <div><a class="shot" href="assets/img/vis-monthly-report-autopilot-loop.png"><span class="label">Exhibit 2</span><strong>How it works</strong><img src="assets/img/vis-monthly-report-autopilot-loop.png" width="2560" height="720" loading="lazy" alt="Monthly Report Autopilot: How it works."><span class="src">Source: diagram from the repo</span></a></div>
+      <div class="gallery solo"><h2 class="k">Evidence</h2><div class="shots"><a class="shot" href="assets/img/vis-monthly-report-autopilot-powerbi-02-what-changed.png"><span class="label">Exhibit 3</span><strong>Power BI, What Changed and Why: change by program and site, notes, load check</strong><img src="assets/img/vis-monthly-report-autopilot-powerbi-02-what-changed.png" width="744" height="400" loading="lazy" alt="Monthly Report Autopilot: Power BI, What Changed and Why: change by program and site, notes, load check."><span class="src">Source: screenshot from the live Power BI report, sample data</span></a></div></div>
+      <div class="rollout"><h2 class="k">What a rollout adds</h2><ul><li>The organization&#x27;s real export, with its own column names, and a check that the first month ties</li><li>Measure definitions, targets and owners agreed with program leads before anything is built</li><li>Row-level security if program leads should see only their own program</li><li>An alert to the report owner when a refresh fails or a file does not tie</li><li>A privacy review before any household-level data reaches the model</li></ul></div>
+      <div class="links"><a class="btn live" href="https://andreakcook.github.io/monthly-report-autopilot/">Open the preview</a><a class="btn" href="https://github.com/andreakcook/monthly-report-autopilot">View the code</a></div>
+    </div>
+  </div>
+</article>
+<nav class="pager" aria-label="Builds"><div class="wrap"><a class="prev" href="workforce-cost-to-ledger.html"><span class="label">Previous build</span><strong>Workforce Cost to Ledger</strong></a><a class="all btn" href="index.html#work">All work</a><a class="next" href="audited-mcp-connector.html"><span class="label">Next build</span><strong>Audited MCP Connector</strong></a></div></nav>
+<!-- /gen:build -->
+
+<section class="strip" aria-label="Contact">
+  <div class="wrap">
+    <p class="question">What's the decision standing between you and your next stage of growth?</p>
+    <ul class="contact">
+      <li><a class="btn solid" href="mailto:hello@andreakcook.com">Email</a></li>
+      <li><a class="btn" href="https://www.linkedin.com/in/andreakcook">LinkedIn</a></li>
+      <li><a class="btn" href="https://github.com/andreakcook">GitHub</a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<!-- gen:foot -->
+<footer class="foot dark">
+  <div class="wrap">
+    <p class="sig">Built by Andrea K. Cook.</p>
+    <ul>
+      <li><a href="mailto:hello@andreakcook.com">Email</a></li>
+      <li><a href="https://www.linkedin.com/in/andreakcook">LinkedIn</a></li>
+      <li><a href="https://github.com/andreakcook">GitHub</a></li>
+    </ul>
+  </div>
+</footer>
+<!-- /gen:foot -->
+<script src="assets/viewer.js" defer></script>
+</body>
+</html>

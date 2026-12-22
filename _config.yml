@@ -2,4 +2,5 @@
 # Listed here so the intent is explicit.
 exclude:
   - _preview
+  - _templates
   - README.md
