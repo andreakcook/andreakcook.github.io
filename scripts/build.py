@@ -43,6 +43,15 @@ STACK_GROUPS = {
     "Python": {"Python", "pytest"},
 }
 
+# The Stack strip, most important first: the platforms a buyer chooses, then what is built on
+# them, then the languages underneath. Every tool used by a listed build, or by a version
+# folded into its card, must appear here.
+STACK_ORDER = [
+    "Power Platform", "Azure", "Salesforce", "Python", "Claude", "Power BI", "Dataverse", "MCP",
+    "Power Automate", "Apex", "Flow", "SQL Server", "Azure SQL Database", "SharePoint", "Entra ID", "T-SQL",
+    "DAX", "C#", "Power Query", "Node", "PowerShell",
+]
+
 MAX_DECISION_WORDS = 32
 MAX_RESULT_LABEL_WORDS = 6
 MIN_TABLE_COLUMNS = 2
@@ -706,6 +715,20 @@ def shown(data: dict) -> list[dict]:
     return [r for r in data["repos"] if r.get("site", True)]
 
 
+def site_stack(data: dict) -> list[str]:
+    """Every tool used by a listed build or by a version folded into its card, in STACK_ORDER."""
+    by_repo = {r["repo"]: r for r in data["repos"]}
+    tools = set()
+    for r in shown(data):
+        tools.update(r["stack"])
+        for twin, _ in folded(r, by_repo):
+            tools.update(twin["stack"])
+    unplaced = sorted(tools - set(STACK_ORDER))
+    if unplaced:
+        raise ManifestError(f"add to STACK_ORDER in scripts/build.py: {', '.join(unplaced)}")
+    return [s for s in STACK_ORDER if s in tools]
+
+
 def plural(count: int, noun: str) -> str:
     return noun if count == 1 else f"{noun}s"
 
@@ -789,12 +812,7 @@ def build_site_blocks(data: dict) -> dict[str, str]:
         for position, (outcome, builds) in enumerate(grouped)
     )
 
-    all_stack = []
-    for r in repos:
-        for s in r["stack"]:
-            if s not in all_stack:
-                all_stack.append(s)
-    stack_list = "".join(f"<li>{esc(s)}</li>" for s in all_stack)
+    stack_list = "".join(f"<li>{esc(s)}</li>" for s in site_stack(data))
 
     return {
         "preview": preview_meta(),
@@ -932,15 +950,10 @@ def profile_readme(data: dict) -> str:
         else:
             lines.append("- Coming next.")
         lines.append("")
-    stack = []
-    for r in shown(data):
-        for s in r["stack"]:
-            if s not in stack:
-                stack.append(s)
     lines += [
         "## Stack",
         "",
-        " · ".join(stack),
+        " · ".join(site_stack(data)),
         "",
         "## Contact",
         "",
