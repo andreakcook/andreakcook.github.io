@@ -167,6 +167,8 @@ def check_outcomes(data: dict) -> None:
             raise ManifestError(f"{repo}: unknown outcome '{entry['outcome']}'")
         if on_site and "outcome" not in entry:
             raise ManifestError(f"{repo}: shown on the site, so it needs an 'outcome'")
+        if on_site:
+            check_story(entry)
         if "feature" not in entry:
             continue
         if not on_site:
@@ -179,6 +181,14 @@ def check_outcomes(data: dict) -> None:
     for outcome_id in ids:
         if not any(r.get("outcome") == outcome_id for r in shown(data)):
             raise ManifestError(f"outcome '{outcome_id}' has no build shown on the site")
+
+
+def check_story(entry: dict) -> None:
+    """Every solution on the site tells the same story, for a business owner and a technical reader:
+    the problem, what was in the way, what was built, and what leaders can do now."""
+    story = entry.get("story")
+    if not (isinstance(story, dict) and all(filled(story.get(part)) for part in ("problem", "obstacle", "outcome"))):
+        raise ManifestError(f"{entry['repo']}: shown on the site, so 'story' needs 'problem', 'obstacle' and 'outcome'")
 
 
 def check_feature(entry: dict) -> None:
@@ -455,7 +465,6 @@ def card_html(owner: str, entry: dict, by_repo: dict[str, dict]) -> str:
         f'    <div class="over"><span class="repo">{esc(entry["repo"])}</span></div>',
         f'    <h4>{esc(entry["title"])}</h4>',
         f'    <span class="k">The question</span><p class="q">{esc(entry["question"])}</p>',
-        f'    <span class="k">What it shows</span><p class="what">{esc(entry["what"])}</p>',
         f"    {facts_html(entry, extras)}",
         "    </div>",
     ]
@@ -465,7 +474,7 @@ def card_html(owner: str, entry: dict, by_repo: dict[str, dict]) -> str:
         if len(shots) > 1:
             parts.append(f"      {more_html(shots[1:])}")
         parts.append("    </div>")
-    parts += [f"    {links_html(owner, entry, extras)}", "  </div>", "</article>"]
+    parts += [f"    {story_html(entry)}", f"    {links_html(owner, entry, extras)}", "  </div>", "</article>"]
     return "\n".join(parts)
 
 
@@ -502,9 +511,17 @@ def ask_html(entry: dict, tag: str = "span") -> str:
     return f'<div class="ask">{label_html("The decision", tag)}<p class="q">{esc(entry["question"])}</p></div>'
 
 
-def built_html(entry: dict, tag: str = "span") -> str:
-    """What was built, under its label. The summary and the build page wrap it differently."""
-    return f'{label_html("What I built", tag)}<p class="what">{esc(entry["what"])}</p>'
+def story_html(entry: dict, tag: str = "span") -> str:
+    """The solution's story in four labeled steps. Cards, summaries and build pages all tell it the same way."""
+    story = entry["story"]
+    steps = (
+        ("The business problem", story["problem"]),
+        ("What gets in the way", story["obstacle"]),
+        ("The solution", entry["what"]),
+        ("What leaders can do now", story["outcome"]),
+    )
+    blocks = "".join(f'<div class="step">{label_html(label, tag)}<p class="what">{esc(text)}</p></div>' for label, text in steps)
+    return f'<div class="four-steps">{blocks}</div>'
 
 
 def results_html(feature: dict, tag: str = "span") -> str:
@@ -591,9 +608,9 @@ def feature_html(owner: str, entry: dict, by_repo: dict[str, dict], flip: bool) 
     ]
     if "results" in feature:
         parts.append(f"    {results_html(feature)}")
-    parts += [f'    <div class="built">{built_html(entry)}</div>', f"    {facts_html(entry, extras)}"]
+    parts += [f"    {story_html(entry)}", f"    {facts_html(entry, extras)}"]
     parts += [f'    <div class="lead">{shot}</div>' for shot in shots]
-    read = f'<a class="btn solid" href="{page}">Read the build</a>'
+    read = f'<a class="btn solid" href="{page}">See the solution</a>'
     parts += [f"    {links_html(owner, entry, extras, first=read)}", "  </div>", "</article>"]
     return "\n".join(parts)
 
@@ -634,8 +651,9 @@ def page_article_html(owner: str, entry: dict, by_repo: dict[str, dict], outcome
         page_intro_html(entry, outcome),
         '  <div class="sheet">',
         '    <div class="wrap">',
+        f'      {story_html(entry, "h2")}',
         '      <div class="overview">',
-        f'        <div class="text">{built_html(entry, "h2")}{facts_html(entry, extras)}</div>',
+        f'        <div class="text">{facts_html(entry, extras)}</div>',
     ]
     parts += [f'        <div class="exhibits">{shot}</div>' for shot in shots[:len(lead)]]
     parts += ["      </div>", f"      {decisions_html(feature)}"]
@@ -661,8 +679,8 @@ def pager_html(builds: list[dict], position: int) -> str:
     links = ['<a class="all btn" href="index.html#work">All work</a>']
     if len(builds) > 1:
         previous, following = builds[position - 1], builds[(position + 1) % len(builds)]
-        links = [pager_link("prev", "Previous build", previous), *links, pager_link("next", "Next build", following)]
-    return f'<nav class="pager" aria-label="Builds"><div class="wrap">{"".join(links)}</div></nav>'
+        links = [pager_link("prev", "Previous solution", previous), *links, pager_link("next", "Next solution", following)]
+    return f'<nav class="pager" aria-label="Solutions"><div class="wrap">{"".join(links)}</div></nav>'
 
 
 def preview_meta() -> str:
@@ -750,7 +768,7 @@ def outcome_html(owner: str, outcome: dict, builds: list[dict], by_repo: dict[st
         '    <header class="outcome-head">',
         f'      <span class="num" aria-hidden="true">{esc(outcome["n"])}</span>',
         f'      <h3>{esc(outcome["title"])}</h3>',
-        f'      <span class="tally">{len(builds)} {plural(len(builds), "build")}</span>',
+        f'      <span class="tally">{len(builds)} {plural(len(builds), "solution")}</span>',
         "    </header>",
     ]
     block += [feature_html(owner, build, by_repo, flip=alternate) for build in builds if "feature" in build]
@@ -773,7 +791,7 @@ def build_site_blocks(data: dict) -> dict[str, str]:
     evidence = "\n".join(
         f"<li><b>{count:,}</b> {label}</li>"
         for count, label in (
-            (len(repos), f'{plural(len(repos), "build")} you can open'),
+            (len(repos), f'{plural(len(repos), "solution")} you can open'),
             (demos, plural(demos, "live demo")),
             (total_tests, plural(total_tests, "automated test")),
         )
@@ -782,7 +800,7 @@ def build_site_blocks(data: dict) -> dict[str, str]:
     outcome_items = "\n".join(
         f'<li><a href="#outcome-{outcome["id"]}"><span class="n">{esc(outcome["n"])}</span>'
         f'<span class="t">{esc(outcome["title"])}</span>'
-        f'<span class="c">{len(builds)} {plural(len(builds), "build")}</span></a></li>'
+        f'<span class="c">{len(builds)} {plural(len(builds), "solution")}</span></a></li>'
         for outcome, builds in grouped
     )
 
@@ -796,13 +814,13 @@ def build_site_blocks(data: dict) -> dict[str, str]:
         for s in sectors
     )
     filters = (
-        '<div class="filters" role="group" aria-label="Filter the builds">\n'
+        '<div class="filters" role="group" aria-label="Filter the solutions">\n'
         '  <div class="row"><span class="label">Show</span>'
         '<button type="button" class="chip" data-filter="demo" data-value="yes" aria-pressed="false">Live demo</button></div>\n'
         f'  <div class="row"><span class="label">Stack</span>{stack_chips}</div>\n'
         f'  <div class="row"><span class="label">Sector</span>{sector_chips}</div>\n'
         '  <p class="count" aria-live="polite"></p>\n'
-        '  <div class="empty" hidden><p>No builds match.</p>'
+        '  <div class="empty" hidden><p>No solutions match.</p>'
         '<button type="button" class="clear">Clear filters</button></div>\n'
         '</div>'
     )
@@ -900,7 +918,7 @@ def glance_block(owner: str, entry: dict) -> str:
     if entry.get("tests"):
         org = ", plus Apex tests that run in a Salesforce org" if entry.get("org_tests") else ""
         bits.append(f"**Tests:** {entry['tests']} passing{org}")
-    bits.append(f"**More builds:** [{owner}.github.io](https://{owner}.github.io)")
+    bits.append(f"**More solutions:** [{owner}.github.io](https://{owner}.github.io)")
     return "<!-- portfolio:glance -->\n**At a glance**\n\n" + "  \n".join(bits) + "\n<!-- /portfolio:glance -->"
 
 
@@ -925,11 +943,11 @@ def profile_readme(data: dict) -> str:
         "I build data foundations and AI tools for growing businesses and nonprofits: getting data from "
         "separate systems into one clear picture, then building and running the tools that put it to work.",
         "",
-        f"**See every build, filter by stack or sector, and try the live demos:** [{owner}.github.io](https://{owner}.github.io)",
+        f"**See every solution, filter by stack or sector, and try the live demos:** [{owner}.github.io](https://{owner}.github.io)",
         "",
         "## Start here",
         "",
-        "| | Build | The question it answers |",
+        "| | Solution | The question it answers |",
         "| --- | --- | --- |",
     ]
     for r in pinned:

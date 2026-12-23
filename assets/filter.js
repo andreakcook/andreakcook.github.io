@@ -42,7 +42,7 @@
       grid.hidden = !grid.querySelector(".card:not([hidden])");
     });
     const filtering = Object.keys(chosen).length > 0;
-    count.textContent = filtering ? `Showing ${shown} of ${cards.length} builds` : `${cards.length} builds`;
+    count.textContent = filtering ? `Showing ${shown} of ${cards.length} solutions` : `${cards.length} solutions`;
     // With nothing left to show, say so and offer the way back.
     empty.hidden = shown > 0;
   }

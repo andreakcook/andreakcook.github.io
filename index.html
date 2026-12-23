@@ -64,12 +64,12 @@
       </div>
 
       <nav class="after" aria-labelledby="after-title">
-        <h2 class="label" id="after-title">What's true after the build</h2>
+        <h2 class="label" id="after-title">What's true after the work</h2>
         <ol>
 <!-- gen:outcomes -->
-<li><a href="#outcome-numbers"><span class="n">01</span><span class="t">A leadership team that can act on its own numbers</span><span class="c">3 builds</span></a></li>
-<li><a href="#outcome-foresight"><span class="n">02</span><span class="t">A leader who can see what&#x27;s coming</span><span class="c">2 builds</span></a></li>
-<li><a href="#outcome-room"><span class="n">03</span><span class="t">People with room to do the work that actually needs them</span><span class="c">3 builds</span></a></li>
+<li><a href="#outcome-numbers"><span class="n">01</span><span class="t">A leadership team that can act on its own numbers</span><span class="c">3 solutions</span></a></li>
+<li><a href="#outcome-foresight"><span class="n">02</span><span class="t">A leader who can see what&#x27;s coming</span><span class="c">2 solutions</span></a></li>
+<li><a href="#outcome-room"><span class="n">03</span><span class="t">People with room to do the work that actually needs them</span><span class="c">3 solutions</span></a></li>
 <!-- /gen:outcomes -->
         </ol>
       </nav>
@@ -78,7 +78,7 @@
     <div class="proof">
       <ul class="evidence" aria-label="Evidence">
 <!-- gen:evidence -->
-<li><b>8</b> builds you can open</li>
+<li><b>8</b> solutions you can open</li>
 <li><b>5</b> live demos</li>
 <li><b>366</b> automated tests</li>
 <!-- /gen:evidence -->
@@ -92,16 +92,16 @@
   <div class="wrap">
     <div class="work-head">
       <h2 class="label" id="work-title"><span class="dot" aria-hidden="true"></span>Work</h2>
-      <p class="thesis">What matters most to me is what's true after the build: a leadership team that can act on its own numbers, a leader who can see what's coming, people with room to do the work that actually needs them.</p>
+      <p class="thesis">What matters most to me is what's true afterward: a leadership team that can act on its own numbers, a leader who can see what's coming, people with room to do the work that actually needs them.</p>
     </div>
 
 <!-- gen:filters -->
-<div class="filters" role="group" aria-label="Filter the builds">
+<div class="filters" role="group" aria-label="Filter the solutions">
   <div class="row"><span class="label">Show</span><button type="button" class="chip" data-filter="demo" data-value="yes" aria-pressed="false">Live demo</button></div>
   <div class="row"><span class="label">Stack</span><button type="button" class="chip" data-filter="stack" data-value="salesforce" aria-pressed="false">Salesforce</button><button type="button" class="chip" data-filter="stack" data-value="microsoft" aria-pressed="false">Microsoft</button><button type="button" class="chip" data-filter="stack" data-value="claude-and-mcp" aria-pressed="false">Claude and MCP</button><button type="button" class="chip" data-filter="stack" data-value="python" aria-pressed="false">Python</button></div>
   <div class="row"><span class="label">Sector</span><button type="button" class="chip" data-filter="sector" data-value="consulting" aria-pressed="false">Consulting</button><button type="button" class="chip" data-filter="sector" data-value="finance-operations" aria-pressed="false">Finance operations</button><button type="button" class="chip" data-filter="sector" data-value="fundraising" aria-pressed="false">Fundraising</button><button type="button" class="chip" data-filter="sector" data-value="growing-businesses" aria-pressed="false">Growing businesses</button><button type="button" class="chip" data-filter="sector" data-value="hr-operations" aria-pressed="false">HR operations</button><button type="button" class="chip" data-filter="sector" data-value="healthcare-and-clinics" aria-pressed="false">Healthcare and clinics</button><button type="button" class="chip" data-filter="sector" data-value="membership" aria-pressed="false">Membership</button><button type="button" class="chip" data-filter="sector" data-value="multi-site-employers" aria-pressed="false">Multi-site employers</button><button type="button" class="chip" data-filter="sector" data-value="nonprofit" aria-pressed="false">Nonprofit</button><button type="button" class="chip" data-filter="sector" data-value="recreation" aria-pressed="false">Recreation</button><button type="button" class="chip" data-filter="sector" data-value="sports-venues" aria-pressed="false">Sports venues</button></div>
   <p class="count" aria-live="polite"></p>
-  <div class="empty" hidden><p>No builds match.</p><button type="button" class="clear">Clear filters</button></div>
+  <div class="empty" hidden><p>No solutions match.</p><button type="button" class="clear">Clear filters</button></div>
 </div>
 <!-- /gen:filters -->
   </div>
@@ -112,7 +112,7 @@
     <header class="outcome-head">
       <span class="num" aria-hidden="true">01</span>
       <h3>A leadership team that can act on its own numbers</h3>
-      <span class="tally">3 builds</span>
+      <span class="tally">3 solutions</span>
     </header>
 <article id="card-workforce-cost-to-ledger" class="card feature" data-stack="microsoft" data-sector="finance-operations healthcare-and-clinics hr-operations multi-site-employers nonprofit recreation" data-demo="yes">
   <div class="body">
@@ -122,10 +122,10 @@
     </header>
     <div class="ask"><span class="k">The decision</span><p class="q">What does our workforce actually cost by department and location, and does payroll match the ledger?</p></div>
     <div class="figures"><span class="k">From the sample run</span><dl class="results"><div><dt>Biweekly pay runs</dt><dd>13</dd></div><div><dt>A payroll journal keyed short</dt><dd>$1,240.00</dd></div><div><dt>Pay that cannot be placed yet</dt><dd>$12,919.50</dd></div></dl></div>
-    <div class="built"><span class="k">What I built</span><p class="what">A C# service pulls an HRIS and a payroll provider&#x27;s APIs (OAuth 2.0, retries, run log) into an on-premises SQL Server with the finance ledger. T-SQL places every dollar on a department and location, ties payroll to the ledger to the cent, and flags HRIS and payroll gaps with an owner. PowerShell backs it up, proves the backup by restoring it, and reports its health each morning.</p></div>
+    <div class="four-steps"><div class="step"><span class="k">The business problem</span><p class="what">Labor is usually the biggest line in the budget, and the number depends on who you ask, because HR, payroll and finance each count it differently.</p></div><div class="step"><span class="k">What gets in the way</span><p class="what">The three systems don&#x27;t share information. A raise gets entered in HR and never reaches payroll, someone shows up in one system but not the other, and some pay isn&#x27;t assigned to any department.</p></div><div class="step"><span class="k">The solution</span><p class="what">A single sync connects all three systems. It checks payroll against the ledger to the cent, places labor cost by department and location, and gives each mismatch an owner. A C# service reads the HRIS and payroll APIs (OAuth 2.0, retries, run log) into an on-premises SQL Server. T-SQL does the matching, and PowerShell handles backups, restore tests and a health report.</p></div><div class="step"><span class="k">What leaders can do now</span><p class="what">See what each department costs at each location, and know who is fixing anything that doesn&#x27;t match.</p></div></div>
     <dl class="facts"><dt>Status</dt><dd><strong>Working demo</strong>. Tested end to end on SQL Server 2022 in a container standing in for an on-premises server; the HRIS and payroll APIs are mocks</dd><dt>Built with</dt><dd>C#, SQL Server, T-SQL, PowerShell</dd><dt>Evidence</dt><dd>65 automated tests</dd></dl>
     <div class="lead"><a class="shot" href="assets/img/vis-workforce-cost-to-ledger-loop.png"><span class="label">Exhibit 1</span><strong>How it works</strong><img src="assets/img/vis-workforce-cost-to-ledger-loop.png" width="2560" height="720" loading="lazy" alt="Workforce Cost to Ledger: How it works."><span class="src">Source: diagram from the repo</span></a></div>
-    <div class="links"><a class="btn solid" href="workforce-cost-to-ledger.html">Read the build</a><a class="btn live" href="https://andreakcook.github.io/workforce-cost-to-ledger/view/index.html">Workforce view from a real run (static snapshot)</a><a class="btn" href="https://github.com/andreakcook/workforce-cost-to-ledger">View the code</a></div>
+    <div class="links"><a class="btn solid" href="workforce-cost-to-ledger.html">See the solution</a><a class="btn live" href="https://andreakcook.github.io/workforce-cost-to-ledger/view/index.html">Workforce view from a real run (static snapshot)</a><a class="btn" href="https://github.com/andreakcook/workforce-cost-to-ledger">View the code</a></div>
   </div>
 </article>
     <div class="cards">
@@ -135,13 +135,13 @@
     <div class="over"><span class="repo">four-systems-one-answer</span></div>
     <h4>Four Systems, One Answer</h4>
     <span class="k">The question</span><p class="q">Our numbers live in four systems and never match. Which one is right?</p>
-    <span class="k">What it shows</span><p class="what">Membership, donations, finance and programs load into one Azure SQL database through T-SQL stored procedures that validate, upsert and roll back as one transaction. A reconciliation checks each revenue stream against the ledger by branch and fund, and logs every disagreement with an owner and a next step.</p>
     <dl class="facts"><dt>Status</dt><dd><strong>Working demo</strong>. Runs on Azure SQL Database (free offer); the results page is a snapshot, not a live database link</dd><dt>Built with</dt><dd>Azure SQL Database, T-SQL, Python</dd><dt>Evidence</dt><dd>27 automated tests</dd></dl>
     </div>
     <div class="exhibits">
       <a class="shot" href="assets/img/vis-four-systems-one-answer-03-exception-log.png"><span class="label">Exhibit 1</span><strong>Exception log: every disagreement with an owner</strong><img src="assets/img/vis-four-systems-one-answer-03-exception-log.png" width="2360" height="2020" loading="lazy" alt="Four Systems, One Answer: Exception log: every disagreement with an owner."><span class="src">Source: screenshot from the repo</span></a>
       <details class="more"><summary>1 more exhibit</summary><a class="shot" href="assets/img/vis-four-systems-one-answer-loop.png"><span class="label">Exhibit 2</span><strong>How it works</strong><img src="assets/img/vis-four-systems-one-answer-loop.png" width="2560" height="720" loading="lazy" alt="Four Systems, One Answer: How it works."><span class="src">Source: diagram from the repo</span></a></details>
     </div>
+    <div class="four-steps"><div class="step"><span class="k">The business problem</span><p class="what">The board asks what came in last month. Membership, fundraising, programs and finance each have an answer, and the answers don&#x27;t match.</p></div><div class="step"><span class="k">What gets in the way</span><p class="what">Nothing ties the four systems together. The data also needs cleaning first: some entries are duplicated, some amounts are blank, and some fees are coded to the wrong branch.</p></div><div class="step"><span class="k">The solution</span><p class="what">All four systems load into one database, which checks each revenue stream against the ledger by branch and fund and lists every disagreement with an owner and a next step. It runs on Azure SQL, with T-SQL stored procedures that validate, update and roll back as one transaction.</p></div><div class="step"><span class="k">What leaders can do now</span><p class="what">Give the board one agreed number for each revenue stream, and fix differences where they start instead of in a spreadsheet.</p></div></div>
     <div class="links"><a class="btn live" href="https://andreakcook.github.io/four-systems-one-answer/results/index.html">Reconciliation results from a real run (static snapshot)</a><a class="btn" href="https://github.com/andreakcook/four-systems-one-answer">View the code</a></div>
   </div>
 </article>
@@ -151,13 +151,13 @@
     <div class="over"><span class="repo">gift-to-ledger-reconciliation</span></div>
     <h4>Gift to Ledger Reconciliation</h4>
     <span class="k">The question</span><p class="q">Does what development says we raised match what finance booked, by fund, and what do we do about the gaps?</p>
-    <span class="k">What it shows</span><p class="what">Matches Salesforce gifts to ledger journal entries by fund, amount and date, sorts every difference into a type with a named owner and a next step, and proves the two totals bridge to the cent.</p>
     <dl class="facts"><dt>Status</dt><dd><strong>Working demo</strong>. Deployed to a Developer Edition org; Power BI file not yet opened in Desktop</dd><dt>Built with</dt><dd>Salesforce, Power BI, Python</dd><dt>Evidence</dt><dd>48 automated tests</dd></dl>
     </div>
     <div class="exhibits">
       <a class="shot" href="assets/img/vis-gift-to-ledger-reconciliation-01-month-end-run.png"><span class="label">Exhibit 1</span><strong>Monthly run: every dollar of the gap explained</strong><img src="assets/img/vis-gift-to-ledger-reconciliation-01-month-end-run.png" width="1372" height="420" loading="lazy" alt="Gift to Ledger Reconciliation: Monthly run: every dollar of the gap explained."><span class="src">Source: screenshot from the repo</span></a>
       <details class="more"><summary>1 more exhibit</summary><a class="shot" href="assets/img/vis-gift-to-ledger-reconciliation-loop.png"><span class="label">Exhibit 2</span><strong>How it works</strong><img src="assets/img/vis-gift-to-ledger-reconciliation-loop.png" width="2560" height="720" loading="lazy" alt="Gift to Ledger Reconciliation: How it works."><span class="src">Source: diagram from the repo</span></a></details>
     </div>
+    <div class="four-steps"><div class="step"><span class="k">The business problem</span><p class="what">Fundraising reports one total and finance reports another. Both are usually right, and someone spends days each month explaining the gap.</p></div><div class="step"><span class="k">What gets in the way</span><p class="what">The two systems record the same gift differently. Salesforce tracks it by donor and fund, while the ledger tracks it by account and class, so deposits, pledges and fund codes don&#x27;t always line up.</p></div><div class="step"><span class="k">The solution</span><p class="what">At month end, gifts in Salesforce are matched to the ledger by fund, amount and date. Each difference is sorted into one of six types with an owner, and the two totals bridge to the cent. Python does the matching, and the results are modeled for a Power BI work list.</p></div><div class="step"><span class="k">What leaders can do now</span><p class="what">Answer &quot;how much have we raised?&quot; by fund, and show both teams what explains the difference.</p></div></div>
     <div class="links"><a class="btn" href="https://github.com/andreakcook/gift-to-ledger-reconciliation">View the code</a></div>
   </div>
 </article>
@@ -170,7 +170,7 @@
     <header class="outcome-head">
       <span class="num" aria-hidden="true">02</span>
       <h3>A leader who can see what&#x27;s coming</h3>
-      <span class="tally">2 builds</span>
+      <span class="tally">2 solutions</span>
     </header>
 <article id="card-monthly-report-autopilot" class="card feature flip" data-stack="microsoft python" data-sector="nonprofit" data-demo="yes">
   <div class="body">
@@ -180,10 +180,10 @@
     </header>
     <div class="ask"><span class="k">The decision</span><p class="q">What if the monthly report built itself, and your team just checked it?</p></div>
     <div class="figures"><span class="k">From the sample run</span><dl class="results"><div><dt>Households served, up 75 from September</dt><dd>581</dd></div><div><dt>New households, up 27</dt><dd>61</dd></div><div><dt>Files read. Every file ties.</dt><dd>7</dd></div></dl></div>
-    <div class="built"><span class="k">What I built</span><p class="what">Six months of messy Excel exports (renamed columns, a re-sent file, overlapping dates, text where numbers belong) cleaned by one set of Power Query rules, tied to each file&#x27;s own totals, and refreshed on a schedule into a two-page Power BI report that leads with wins.</p></div>
+    <div class="four-steps"><div class="step"><span class="k">The business problem</span><p class="what">Every month someone spends days pulling spreadsheets together for the same report, and those hours come out of the work they were hired to do.</p></div><div class="step"><span class="k">What gets in the way</span><p class="what">The exports change from month to month. Columns get renamed, the same file arrives twice, numbers come through as text, and one site&#x27;s name is typed three different ways.</p></div><div class="step"><span class="k">The solution</span><p class="what">Every file goes through the same cleaning rules and is checked against its own totals, and the report refreshes on a schedule. Power Query reads the files from a SharePoint folder into a two-page Power BI report.</p></div><div class="step"><span class="k">What leaders can do now</span><p class="what">Open the month knowing every file ties, and spend the meeting on what changed and why.</p></div></div>
     <dl class="facts"><dt>Status</dt><dd><strong>Working demo</strong>. Live in the Power BI service on sample data, refresh verified against the tests; no public Power BI link</dd><dt>Built with</dt><dd>Power BI, Power Query, DAX, SharePoint, Python</dd><dt>Evidence</dt><dd>45 automated tests</dd></dl>
     <div class="lead"><a class="shot" href="assets/img/vis-monthly-report-autopilot-loop.png"><span class="label">Exhibit 1</span><strong>How it works</strong><img src="assets/img/vis-monthly-report-autopilot-loop.png" width="2560" height="720" loading="lazy" alt="Monthly Report Autopilot: How it works."><span class="src">Source: diagram from the repo</span></a></div>
-    <div class="links"><a class="btn solid" href="monthly-report-autopilot.html">Read the build</a><a class="btn live" href="https://andreakcook.github.io/monthly-report-autopilot/">Open the preview</a><a class="btn" href="https://github.com/andreakcook/monthly-report-autopilot">View the code</a></div>
+    <div class="links"><a class="btn solid" href="monthly-report-autopilot.html">See the solution</a><a class="btn live" href="https://andreakcook.github.io/monthly-report-autopilot/">Open the preview</a><a class="btn" href="https://github.com/andreakcook/monthly-report-autopilot">View the code</a></div>
   </div>
 </article>
     <div class="cards">
@@ -193,13 +193,13 @@
     <div class="over"><span class="repo">venue-performance-pulse</span></div>
     <h4>Venue Performance Pulse</h4>
     <span class="k">The question</span><p class="q">Is the park on plan this month, what is driving the gap, and what do we tell the owner?</p>
-    <span class="k">What it shows</span><p class="what">Puts a sports venue&#x27;s month on one page and drafts the owner letter from the same numbers, so the manager starts from a checked draft instead of a blank page.</p>
     <dl class="facts"><dt>Status</dt><dd><strong>Working demo</strong>. Sample data</dd><dt>Built with</dt><dd>Python, Claude</dd><dt>Evidence</dt><dd>28 automated tests</dd></dl>
     </div>
     <div class="exhibits">
       <a class="shot" href="assets/img/vis-venue-performance-pulse-01-month.png"><span class="label">Exhibit 1</span><strong>The month: results against budget, what moved the result, revenue by line and twelve months</strong><img src="assets/img/vis-venue-performance-pulse-01-month.png" width="1280" height="1180" loading="lazy" alt="Venue Performance Pulse: The month: results against budget, what moved the result, revenue by line and twelve months."><span class="src">Source: screenshot from the repo</span></a>
       <details class="more"><summary>1 more exhibit</summary><a class="shot" href="assets/img/vis-venue-performance-pulse-02-letter.png"><span class="label">Exhibit 2</span><strong>The owner letter, approved, with each figure highlighted and traced</strong><img src="assets/img/vis-venue-performance-pulse-02-letter.png" width="1280" height="1240" loading="lazy" alt="Venue Performance Pulse: The owner letter, approved, with each figure highlighted and traced."><span class="src">Source: screenshot from the repo</span></a></details>
     </div>
+    <div class="four-steps"><div class="step"><span class="k">The business problem</span><p class="what">Every month the general manager owes the owner a clear account: how the month went against budget, why, and what happens next. Writing it takes the better part of a week.</p></div><div class="step"><span class="k">What gets in the way</span><p class="what">The numbers sit in separate places for bookings, events, programs, memberships and the ledger, and every figure in the letter has to be right.</p></div><div class="step"><span class="k">The solution</span><p class="what">The month against budget fits on one page, and the owner letter is drafted from the same numbers. Python prepares the facts, a template writes the draft (a Claude option is built and tested offline), and every figure is checked against the month&#x27;s facts. The letter can&#x27;t go out until the manager approves it.</p></div><div class="step"><span class="k">What leaders can do now</span><p class="what">See what is driving the gap, and send the owner a letter whose figures come from the same numbers.</p></div></div>
     <div class="links"><a class="btn live" href="https://andreakcook.github.io/venue-performance-pulse/">Open the month</a><a class="btn" href="https://github.com/andreakcook/venue-performance-pulse">View the code</a></div>
   </div>
 </article>
@@ -212,7 +212,7 @@
     <header class="outcome-head">
       <span class="num" aria-hidden="true">03</span>
       <h3>People with room to do the work that actually needs them</h3>
-      <span class="tally">3 builds</span>
+      <span class="tally">3 solutions</span>
     </header>
 <article id="card-audited-mcp-connector" class="card feature" data-stack="claude-and-mcp" data-sector="finance-operations" data-demo="no">
   <div class="body">
@@ -222,43 +222,43 @@
     </header>
     <div class="ask"><span class="k">The decision</span><p class="q">How do you let an AI agent record payments and invoices without trusting it blindly?</p></div>
     <div class="figures"><span class="k">Evaluation and guardrails</span><dl class="results"><div><dt>Read tools</dt><dd>12</dd></div><div><dt>Write tools</dt><dd>4</dd></div><div><dt>Offline checks</dt><dd>12</dd></div></dl></div>
-    <div class="built"><span class="k">What I built</span><p class="what">A Node MCP server that gives Claude read access to an accounting API and a guarded way to write. Every write is a preview, a person&#x27;s yes, a balance re-check and an audit log line that names who approved it. Tested against an accounting sandbox API.</p></div>
+    <div class="four-steps"><div class="step"><span class="k">The business problem</span><p class="what">Recording payments and invoices takes someone careful. Leaders want AI to carry some of that load without putting the books at risk.</p></div><div class="step"><span class="k">What gets in the way</span><p class="what">An AI agent can misread an invoice number, work from an old balance or send the same payment twice. In an accounting system, each of those becomes a wrong entry.</p></div><div class="step"><span class="k">The solution</span><p class="what">Claude connects to the accounting system through a set of guardrails. Each entry is previewed, approved by a person and logged with the approver&#x27;s name, and a payment is checked again against the current balance before it posts. It is a Node MCP server, tested against an accounting sandbox API.</p></div><div class="step"><span class="k">What leaders can do now</span><p class="what">Let AI prepare the entry while a person keeps the decision, with a record of who approved each one.</p></div></div>
     <dl class="facts"><dt>Status</dt><dd><strong>Working demo</strong>. Tested against an accounting sandbox; adapted from a connector in daily use on live financials</dd><dt>Built with</dt><dd>Node, MCP, Claude</dd><dt>Evidence</dt><dd>12 automated tests</dd></dl>
     <div class="lead"><a class="shot" href="assets/img/vis-audited-mcp-connector-loop.png"><span class="label">Exhibit 1</span><strong>How it works</strong><img src="assets/img/vis-audited-mcp-connector-loop.png" width="2560" height="720" loading="lazy" alt="Audited MCP Connector: How it works."><span class="src">Source: diagram from the repo</span></a></div>
-    <div class="links"><a class="btn solid" href="audited-mcp-connector.html">Read the build</a><a class="btn" href="https://github.com/andreakcook/audited-mcp-connector">View the code</a></div>
+    <div class="links"><a class="btn solid" href="audited-mcp-connector.html">See the solution</a><a class="btn" href="https://github.com/andreakcook/audited-mcp-connector">View the code</a></div>
   </div>
 </article>
     <div class="cards">
+<article id="card-ai-ops-platform-architecture" class="card" data-stack="claude-and-mcp microsoft python" data-sector="growing-businesses nonprofit" data-demo="no">
+  <div class="body">
+    <div class="text">
+    <div class="over"><span class="repo">ai-ops-platform-architecture</span></div>
+    <h4>AI Operating System</h4>
+    <span class="k">The question</span><p class="q">How can AI assistants work in your business records and still leave a trail a person can read?</p>
+    <dl class="facts"><dt>Status</dt><dd><strong>In production</strong>. The live system is private: web app, Entra ID sign-in, Microsoft Graph and MCP server. The public code is a working model of its rules on sample data</dd><dt>Built with</dt><dd>React, TypeScript, MCP, Entra ID, Microsoft Graph, SharePoint (live system); Python (public model)</dd><dt>Evidence</dt><dd>17 automated tests</dd></dl>
+    </div>
+    <div class="exhibits">
+      <a class="shot" href="assets/img/vis-ai-ops-platform-architecture-01-activity-log.png"><span class="label">Exhibit 1</span><strong>Sample activity log from the public model: who changed what, through which assistant</strong><img src="assets/img/vis-ai-ops-platform-architecture-01-activity-log.png" width="1372" height="300" loading="lazy" alt="AI Operating System: Sample activity log from the public model: who changed what, through which assistant."><span class="src">Source: screenshot from the repo</span></a>
+      <details class="more"><summary>1 more exhibit</summary><a class="shot" href="assets/img/vis-ai-ops-platform-architecture-loop.png"><span class="label">Exhibit 2</span><strong>How it works</strong><img src="assets/img/vis-ai-ops-platform-architecture-loop.png" width="2560" height="720" loading="lazy" alt="AI Operating System: How it works."><span class="src">Source: diagram from the repo</span></a></details>
+    </div>
+    <div class="four-steps"><div class="step"><span class="k">The business problem</span><p class="what">Teams want AI assistants to capture notes and update tasks. The people who own those records want to know exactly what changed, who changed it and why.</p></div><div class="step"><span class="k">What gets in the way</span><p class="what">Most business records live in tools that were built before AI assistants existed, and people on the same team often use different assistants on the same information.</p></div><div class="step"><span class="k">The solution</span><p class="what">People and assistants work from the same records in an AI operating system that is live on Microsoft 365. Every assistant goes through one tool layer, and an activity log shows who changed what. It runs on Entra ID, Microsoft Graph and SharePoint, with an MCP server for the assistants. The public code is a Python model of its rules, with an approval step added.</p></div><div class="step"><span class="k">What leaders can do now</span><p class="what">Look up a change and read, in plain language, who asked for it, what changed and when.</p></div></div>
+    <div class="links"><a class="btn" href="https://github.com/andreakcook/ai-ops-platform-architecture">View the code</a></div>
+  </div>
+</article>
 <article id="card-discovery-to-scope" class="card" data-stack="claude-and-mcp microsoft salesforce" data-sector="consulting" data-demo="yes">
   <div class="body">
     <div class="text">
     <div class="over"><span class="repo">discovery-to-scope</span></div>
     <h4>Discovery to Scope</h4>
     <span class="k">The question</span><p class="q">How do we get from a good discovery conversation to a scope and estimate both sides trust, fast and consistently?</p>
-    <span class="k">What it shows</span><p class="what">A guided discovery flow in Salesforce opens with the client&#x27;s question, then Claude proposes requirements, a fit call on each and estimate lines. Every proposal lands as a draft a person reviews and approves before it reaches the statement of work.</p>
     <dl class="facts"><dt>Status</dt><dd><strong>Working demo</strong>. Deployed to a Salesforce Developer Edition org; live Claude mode not yet run</dd><dt>Built with</dt><dd>Salesforce, Apex, Flow, Claude</dd><dt>Also built</dt><dd><strong>Microsoft Power Platform version</strong>. Power Platform, Dataverse, Power Automate, Azure, Entra ID, C#, Claude. Rules built and tested; solution packs but is not yet imported into an environment</dd><dt>Evidence</dt><dd>124 automated tests; Apex tests run in-org</dd></dl>
     </div>
     <div class="exhibits">
       <a class="shot" href="assets/img/vis-discovery-to-scope-01-sample-sow.png"><span class="label">Exhibit 1</span><strong>Statement of work drafted from discovery</strong><img src="assets/img/vis-discovery-to-scope-01-sample-sow.png" width="1440" height="900" loading="lazy" alt="Discovery to Scope: Statement of work drafted from discovery."><span class="src">Source: screenshot from the repo</span></a>
       <details class="more"><summary>2 more exhibits</summary><a class="shot" href="assets/img/vis-discovery-to-scope-loop.png"><span class="label">Exhibit 2</span><strong>How it works</strong><img src="assets/img/vis-discovery-to-scope-loop.png" width="2560" height="720" loading="lazy" alt="Discovery to Scope: How it works."><span class="src">Source: diagram from the repo</span></a><a class="shot" href="assets/img/vis-discovery-to-scope-power-platform-01-sample-sow.png"><span class="label">Exhibit 3</span><strong>Microsoft Power Platform version: Statement of work drafted from discovery</strong><img src="assets/img/vis-discovery-to-scope-power-platform-01-sample-sow.png" width="1200" height="1700" loading="lazy" alt="Discovery to Scope: Microsoft Power Platform version: Statement of work drafted from discovery."><span class="src">Source: screenshot from the repo</span></a></details>
     </div>
+    <div class="four-steps"><div class="step"><span class="k">The business problem</span><p class="what">A good first conversation often becomes a scope written late at night, and two people can hear the same client and scope it differently.</p></div><div class="step"><span class="k">What gets in the way</span><p class="what">The notes are in one place and the estimate is in another, so it&#x27;s hard to connect what was discussed with what the client is asked to sign.</p></div><div class="step"><span class="k">The solution</span><p class="what">The discovery conversation is guided inside Salesforce. Claude drafts the requirements and the estimate, a person approves each line, and only approved lines reach the statement of work. It uses Salesforce Flow and Apex, with a Power Platform version included.</p></div><div class="step"><span class="k">What leaders can do now</span><p class="what">Send a scope that opens with the client&#x27;s own question, prepared the same way every time, with every line approved by a person.</p></div></div>
     <div class="links"><a class="btn live" href="https://andreakcook.github.io/discovery-to-scope/docs/sample-sow.html">Sample statement of work</a><a class="btn live" href="https://andreakcook.github.io/discovery-to-scope-power-platform/docs/sample-sow.html">Sample statement of work (Microsoft Power Platform version)</a><a class="btn" href="https://github.com/andreakcook/discovery-to-scope">View the code</a><a class="btn" href="https://github.com/andreakcook/discovery-to-scope-power-platform">Code: Microsoft Power Platform version</a></div>
-  </div>
-</article>
-<article id="card-ai-ops-platform-architecture" class="card" data-stack="claude-and-mcp microsoft python" data-sector="growing-businesses nonprofit" data-demo="no">
-  <div class="body">
-    <div class="text">
-    <div class="over"><span class="repo">ai-ops-platform-architecture</span></div>
-    <h4>AI Ops Platform Architecture</h4>
-    <span class="k">The question</span><p class="q">How can AI assistants work in your business records and still leave a trail a person can read?</p>
-    <span class="k">What it shows</span><p class="what">The design of an AI operations platform on Microsoft 365: assistants and people share the same records, every write goes through one tool layer, and an activity log shows who changed what and why. Design decisions are written down, with a runnable model of the tool layer&#x27;s rules.</p>
-    <dl class="facts"><dt>Status</dt><dd><strong>Reference design</strong>. A working model of the tool layer&#x27;s rules; the web app, sign-in and MCP server are described, not included</dd><dt>Built with</dt><dd>Python, modeling an Azure + Microsoft Graph design</dd><dt>Evidence</dt><dd>17 automated tests</dd></dl>
-    </div>
-    <div class="exhibits">
-      <a class="shot" href="assets/img/vis-ai-ops-platform-architecture-01-activity-log.png"><span class="label">Exhibit 1</span><strong>Activity log: who changed what, through which assistant</strong><img src="assets/img/vis-ai-ops-platform-architecture-01-activity-log.png" width="1372" height="300" loading="lazy" alt="AI Ops Platform Architecture: Activity log: who changed what, through which assistant."><span class="src">Source: screenshot from the repo</span></a>
-      <details class="more"><summary>2 more exhibits</summary><a class="shot" href="assets/img/vis-ai-ops-platform-architecture-loop.png"><span class="label">Exhibit 2</span><strong>How it works</strong><img src="assets/img/vis-ai-ops-platform-architecture-loop.png" width="2560" height="720" loading="lazy" alt="AI Ops Platform Architecture: How it works."><span class="src">Source: diagram from the repo</span></a><a class="shot" href="assets/img/vis-ai-ops-platform-architecture-02-task-board.png"><span class="label">Exhibit 3</span><strong>Task board, recurring client work by status</strong><img src="assets/img/vis-ai-ops-platform-architecture-02-task-board.png" width="1152" height="731" loading="lazy" alt="AI Ops Platform Architecture: Task board, recurring client work by status."><span class="src">Source: screenshot from a prototype, sample data</span></a></details>
-    </div>
-    <div class="links"><a class="btn" href="https://github.com/andreakcook/ai-ops-platform-architecture">View the code</a></div>
   </div>
 </article>
     </div>
@@ -272,10 +272,10 @@
     <div class="head">
       <div>
         <p class="label"><span class="dot" aria-hidden="true"></span>How I work</p>
-        <h2 id="approach-title">Four habits behind every repo</h2>
+        <h2 id="approach-title">Four habits behind every solution</h2>
       </div>
       <div>
-        <p>The same principles show up in every README, from the Salesforce demos to the MCP connector.</p>
+        <p>You can see them in the notes that come with each project.</p>
       </div>
     </div>
 
@@ -283,25 +283,25 @@
       <li>
         <div class="n">01</div>
         <h3>Configuration before code</h3>
-        <p>Standard platform tools come first: objects, flows, layouts and reports, which an admin can maintain from Setup. Code comes in where configuration stops.</p>
+        <p>Standard platform tools come first: objects, flows, layouts and reports, which an admin can maintain from Setup. Code is only for what configuration can't handle.</p>
         <div class="from"><span>Discovery to Scope</span><span>Gift to Ledger Reconciliation</span></div>
       </li>
       <li>
         <div class="n">02</div>
-        <h3>People decide, the system prepares</h3>
+        <h3>A person always approves</h3>
         <p>The system drafts the scope and the owner letter, and a person approves both before they go anywhere. No payment is recorded until someone says yes, and the record shows who.</p>
         <div class="from"><span>Discovery to Scope</span><span>Venue Performance Pulse</span><span>Audited MCP Connector</span></div>
       </li>
       <li>
         <div class="n">03</div>
-        <h3>Sample data, real problems</h3>
-        <p>Sample data modeled on how finance and operations actually run, with real-shaped moments: a payroll journal keyed short, a gift booked to the wrong fund, four systems that never match. No real person or organization appears.</p>
+        <h3>Realistic sample data</h3>
+        <p>The data is modeled on how finance and operations actually run, with the problems teams really run into, such as a payroll journal keyed short or a gift booked to the wrong fund. No real person or organization appears.</p>
         <div class="from"><span>Workforce Cost to Ledger</span><span>Gift to Ledger Reconciliation</span><span>Four Systems, One Answer</span></div>
       </li>
       <li>
         <div class="n">04</div>
         <h3>Taking it to production</h3>
-        <p>Each README says what the sample build simplifies and what a rollout adds: integration with the real source systems, real users and permissions, tests and monitoring, and a privacy and data retention review.</p>
+        <p>Each README says what the sample simplifies and what a rollout adds: integration with the real source systems, real users and permissions, tests and monitoring, and a privacy and data retention review.</p>
         <div class="from"><span>Every README</span></div>
       </li>
     </ol>
@@ -323,11 +323,6 @@
 
       <div class="reply">
         <p class="question">What's the decision standing between you and your next stage of growth?</p>
-        <ul class="contact">
-          <li><a class="btn solid" href="mailto:hello@andreakcook.com">Email</a></li>
-          <li><a class="btn" href="https://www.linkedin.com/in/andreakcook">LinkedIn</a></li>
-          <li><a class="btn" href="https://github.com/andreakcook">GitHub</a></li>
-        </ul>
       </div>
     </div>
   </div>
@@ -348,7 +343,7 @@
 
 <footer class="foot dark">
   <div class="wrap">
-    <p class="sig">Built by Andrea K. Cook.</p>
+    <p class="sig">Andrea K. Cook</p>
     <ul>
       <li><a href="mailto:hello@andreakcook.com">Email</a></li>
       <li><a href="https://www.linkedin.com/in/andreakcook">LinkedIn</a></li>

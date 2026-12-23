@@ -59,11 +59,11 @@
   "repos": [
     {
       "repo": "ai-ops-platform-architecture",
-      "title": "AI Ops Platform Architecture",
+      "title": "AI Operating System",
       "lane": "direction",
       "outcome": "room",
       "question": "How can AI assistants work in your business records and still leave a trail a person can read?",
-      "what": "The design of an AI operations platform on Microsoft 365: assistants and people share the same records, every write goes through one tool layer, and an activity log shows who changed what and why. Design decisions are written down, with a runnable model of the tool layer's rules.",
+      "what": "People and assistants work from the same records in an AI operating system that is live on Microsoft 365. Every assistant goes through one tool layer, and an activity log shows who changed what. It runs on Entra ID, Microsoft Graph and SharePoint, with an MCP server for the assistants. The public code is a Python model of its rules, with an approval step added.",
       "stack": [
         "Python"
       ],
@@ -86,19 +86,14 @@
       "visuals": [
         [
           "01-activity-log.png",
-          "Activity log: who changed what, through which assistant"
+          "Sample activity log from the public model: who changed what, through which assistant"
         ],
         [
           "loop.png",
           "How it works"
-        ],
-        [
-          "02-task-board.png",
-          "Task board, recurring client work by status",
-          "from a prototype, sample data"
         ]
       ],
-      "stack_label": "Python, modeling an Azure + Microsoft Graph design",
+      "stack_label": "React, TypeScript, MCP, Entra ID, Microsoft Graph, SharePoint (live system); Python (public model)",
       "models": [
         "Azure",
         "Entra ID",
@@ -106,9 +101,14 @@
         "SharePoint",
         "MCP"
       ],
-      "status": "Reference design",
-      "status_note": "A working model of the tool layer's rules; the web app, sign-in and MCP server are described, not included",
-      "pin": 2
+      "status": "In production",
+      "status_note": "The live system is private: web app, Entra ID sign-in, Microsoft Graph and MCP server. The public code is a working model of its rules on sample data",
+      "pin": 2,
+      "story": {
+        "problem": "Teams want AI assistants to capture notes and update tasks. The people who own those records want to know exactly what changed, who changed it and why.",
+        "obstacle": "Most business records live in tools that were built before AI assistants existed, and people on the same team often use different assistants on the same information.",
+        "outcome": "Look up a change and read, in plain language, who asked for it, what changed and when."
+      }
     },
     {
       "repo": "audited-mcp-connector",
@@ -116,7 +116,7 @@
       "lane": "tools",
       "outcome": "room",
       "question": "How do you let an AI agent record payments and invoices without trusting it blindly?",
-      "what": "A Node MCP server that gives Claude read access to an accounting API and a guarded way to write. Every write is a preview, a person's yes, a balance re-check and an audit log line that names who approved it. Tested against an accounting sandbox API.",
+      "what": "Claude connects to the accounting system through a set of guardrails. Each entry is previewed, approved by a person and logged with the approver's name, and a payment is checked again against the current balance before it posts. It is a Node MCP server, tested against an accounting sandbox API.",
       "stack": [
         "Node",
         "MCP",
@@ -185,6 +185,11 @@
           "The full write cycle in the sandbox, including every rejection branch.",
           "Before any production use, one minimal controlled write that a person verifies in the accounting system and then reverses."
         ]
+      },
+      "story": {
+        "problem": "Recording payments and invoices takes someone careful. Leaders want AI to carry some of that load without putting the books at risk.",
+        "obstacle": "An AI agent can misread an invoice number, work from an old balance or send the same payment twice. In an accounting system, each of those becomes a wrong entry.",
+        "outcome": "Let AI prepare the entry while a person keeps the decision, with a record of who approved each one."
       }
     },
     {
@@ -193,7 +198,7 @@
       "lane": "direction",
       "outcome": "room",
       "question": "How do we get from a good discovery conversation to a scope and estimate both sides trust, fast and consistently?",
-      "what": "A guided discovery flow in Salesforce opens with the client's question, then Claude proposes requirements, a fit call on each and estimate lines. Every proposal lands as a draft a person reviews and approves before it reaches the statement of work.",
+      "what": "The discovery conversation is guided inside Salesforce. Claude drafts the requirements and the estimate, a person approves each line, and only approved lines reach the statement of work. It uses Salesforce Flow and Apex, with a Power Platform version included.",
       "stack": [
         "Salesforce",
         "Apex",
@@ -235,7 +240,12 @@
           "repo": "discovery-to-scope-power-platform",
           "label": "Microsoft Power Platform version"
         }
-      ]
+      ],
+      "story": {
+        "problem": "A good first conversation often becomes a scope written late at night, and two people can hear the same client and scope it differently.",
+        "obstacle": "The notes are in one place and the estimate is in another, so it's hard to connect what was discussed with what the client is asked to sign.",
+        "outcome": "Send a scope that opens with the client's own question, prepared the same way every time, with every line approved by a person."
+      }
     },
     {
       "repo": "discovery-to-scope-power-platform",
@@ -331,7 +341,7 @@
       "lane": "data",
       "outcome": "numbers",
       "question": "Does what development says we raised match what finance booked, by fund, and what do we do about the gaps?",
-      "what": "Matches Salesforce gifts to ledger journal entries by fund, amount and date, sorts every difference into a type with a named owner and a next step, and proves the two totals bridge to the cent.",
+      "what": "At month end, gifts in Salesforce are matched to the ledger by fund, amount and date. Each difference is sorted into one of six types with an owner, and the two totals bridge to the cent. Python does the matching, and the results are modeled for a Power BI work list.",
       "stack": [
         "Salesforce",
         "Power BI",
@@ -366,7 +376,12 @@
       ],
       "status": "Working demo",
       "status_note": "Deployed to a Developer Edition org; Power BI file not yet opened in Desktop",
-      "pin": 4
+      "pin": 4,
+      "story": {
+        "problem": "Fundraising reports one total and finance reports another. Both are usually right, and someone spends days each month explaining the gap.",
+        "obstacle": "The two systems record the same gift differently. Salesforce tracks it by donor and fund, while the ledger tracks it by account and class, so deposits, pledges and fund codes don't always line up.",
+        "outcome": "Answer \"how much have we raised?\" by fund, and show both teams what explains the difference."
+      }
     },
     {
       "repo": "four-systems-one-answer",
@@ -374,7 +389,7 @@
       "lane": "data",
       "outcome": "numbers",
       "question": "Our numbers live in four systems and never match. Which one is right?",
-      "what": "Membership, donations, finance and programs load into one Azure SQL database through T-SQL stored procedures that validate, upsert and roll back as one transaction. A reconciliation checks each revenue stream against the ledger by branch and fund, and logs every disagreement with an owner and a next step.",
+      "what": "All four systems load into one database, which checks each revenue stream against the ledger by branch and fund and lists every disagreement with an owner and a next step. It runs on Azure SQL, with T-SQL stored procedures that validate, update and roll back as one transaction.",
       "stack": [
         "Azure SQL Database",
         "T-SQL",
@@ -412,14 +427,19 @@
       ],
       "status": "Working demo",
       "status_note": "Runs on Azure SQL Database (free offer); the results page is a snapshot, not a live database link",
-      "pin": 3
+      "pin": 3,
+      "story": {
+        "problem": "The board asks what came in last month. Membership, fundraising, programs and finance each have an answer, and the answers don't match.",
+        "obstacle": "Nothing ties the four systems together. The data also needs cleaning first: some entries are duplicated, some amounts are blank, and some fees are coded to the wrong branch.",
+        "outcome": "Give the board one agreed number for each revenue stream, and fix differences where they start instead of in a spreadsheet."
+      }
     },
     {
       "repo": "workforce-cost-to-ledger",
       "title": "Workforce Cost to Ledger",
       "lane": "data",
       "question": "What does our workforce actually cost by department and location, and does payroll match the ledger?",
-      "what": "A C# service pulls an HRIS and a payroll provider's APIs (OAuth 2.0, retries, run log) into an on-premises SQL Server with the finance ledger. T-SQL places every dollar on a department and location, ties payroll to the ledger to the cent, and flags HRIS and payroll gaps with an owner. PowerShell backs it up, proves the backup by restoring it, and reports its health each morning.",
+      "what": "A single sync connects all three systems. It checks payroll against the ledger to the cent, places labor cost by department and location, and gives each mismatch an owner. A C# service reads the HRIS and payroll APIs (OAuth 2.0, retries, run log) into an on-premises SQL Server. T-SQL does the matching, and PowerShell handles backups, restore tests and a health report.",
       "stack": [
         "C#",
         "SQL Server",
@@ -499,7 +519,7 @@
           },
           {
             "lead": "Labels are settings; the database stays neutral.",
-            "text": "What people see (Location, Branch, Clinic; Department, Program, Service line) comes from Labels. The same build serves a company, a clinic group or a nonprofit without touching the SQL."
+            "text": "What people see (Location, Branch, Clinic; Department, Program, Service line) comes from Labels. The same solution serves a company, a clinic group or a nonprofit without touching the SQL."
           }
         ],
         "rollout": [
@@ -509,6 +529,11 @@
           "Scheduling on the on-premises Windows server, through Task Scheduler or SQL Server Agent",
           "The maintained Microsoft package for retries in place of the hand-written handler"
         ]
+      },
+      "story": {
+        "problem": "Labor is usually the biggest line in the budget, and the number depends on who you ask, because HR, payroll and finance each count it differently.",
+        "obstacle": "The three systems don't share information. A raise gets entered in HR and never reaches payroll, someone shows up in one system but not the other, and some pay isn't assigned to any department.",
+        "outcome": "See what each department costs at each location, and know who is fixing anything that doesn't match."
       }
     },
     {
@@ -814,7 +839,7 @@
       "lane": "data",
       "outcome": "foresight",
       "question": "What if the monthly report built itself, and your team just checked it?",
-      "what": "Six months of messy Excel exports (renamed columns, a re-sent file, overlapping dates, text where numbers belong) cleaned by one set of Power Query rules, tied to each file's own totals, and refreshed on a schedule into a two-page Power BI report that leads with wins.",
+      "what": "Every file goes through the same cleaning rules and is checked against its own totals, and the report refreshes on a schedule. Power Query reads the files from a SharePoint folder into a two-page Power BI report.",
       "stack": [
         "Power BI",
         "Power Query",
@@ -840,14 +865,14 @@
       "demo_label": "Open the preview",
       "visuals": [
         [
-          "powerbi-01-monthly-summary.png",
-          "Power BI, Monthly Summary: wins first, each program against its target",
-          "from the live Power BI report, sample data"
+          "01-monthly-summary.png",
+          "Monthly Summary: wins first, each program against its target",
+          "from the preview page, sample data"
         ],
         [
-          "powerbi-02-what-changed.png",
-          "Power BI, What Changed and Why: change by program and site, notes, load check",
-          "from the live Power BI report, sample data"
+          "02-what-changed.png",
+          "What Changed and Why: change by program and site, notes, load check",
+          "from the preview page, sample data"
         ],
         [
           "loop.png",
@@ -883,7 +908,7 @@
           },
           {
             "lead": "A SharePoint folder, named by two parameters.",
-            "text": "Scheduled refresh needs no gateway, and moving the build to an organization's own files is a parameter change. Trade-off: one sign-in on the first refresh."
+            "text": "Scheduled refresh needs no gateway, and moving the solution to an organization's own files is a parameter change. Trade-off: one sign-in on the first refresh."
           }
         ],
         "rollout": [
@@ -893,6 +918,11 @@
           "An alert to the report owner when a refresh fails or a file does not tie",
           "A privacy review before any household-level data reaches the model"
         ]
+      },
+      "story": {
+        "problem": "Every month someone spends days pulling spreadsheets together for the same report, and those hours come out of the work they were hired to do.",
+        "obstacle": "The exports change from month to month. Columns get renamed, the same file arrives twice, numbers come through as text, and one site's name is typed three different ways.",
+        "outcome": "Open the month knowing every file ties, and spend the meeting on what changed and why."
       }
     },
     {
@@ -1170,7 +1200,7 @@
       "title": "Venue Performance Pulse",
       "lane": "tools",
       "question": "Is the park on plan this month, what is driving the gap, and what do we tell the owner?",
-      "what": "Puts a sports venue's month on one page and drafts the owner letter from the same numbers, so the manager starts from a checked draft instead of a blank page.",
+      "what": "The month against budget fits on one page, and the owner letter is drafted from the same numbers. Python prepares the facts, a template writes the draft (a Claude option is built and tested offline), and every figure is checked against the month's facts. The letter can't go out until the manager approves it.",
       "stack": [
         "Python",
         "Claude"
@@ -1202,7 +1232,12 @@
           "02-letter.png",
           "The owner letter, approved, with each figure highlighted and traced"
         ]
-      ]
+      ],
+      "story": {
+        "problem": "Every month the general manager owes the owner a clear account: how the month went against budget, why, and what happens next. Writing it takes the better part of a week.",
+        "obstacle": "The numbers sit in separate places for bookings, events, programs, memberships and the ledger, and every figure in the letter has to be right.",
+        "outcome": "See what is driving the gap, and send the owner a letter whose figures come from the same numbers."
+      }
     },
     {
       "repo": "riverbend-demo-data",

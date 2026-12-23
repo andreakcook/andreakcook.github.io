@@ -65,8 +65,9 @@
   </header>
   <div class="sheet">
     <div class="wrap">
+      <div class="four-steps"><div class="step"><h2 class="k">The business problem</h2><p class="what">Recording payments and invoices takes someone careful. Leaders want AI to carry some of that load without putting the books at risk.</p></div><div class="step"><h2 class="k">What gets in the way</h2><p class="what">An AI agent can misread an invoice number, work from an old balance or send the same payment twice. In an accounting system, each of those becomes a wrong entry.</p></div><div class="step"><h2 class="k">The solution</h2><p class="what">Claude connects to the accounting system through a set of guardrails. Each entry is previewed, approved by a person and logged with the approver&#x27;s name, and a payment is checked again against the current balance before it posts. It is a Node MCP server, tested against an accounting sandbox API.</p></div><div class="step"><h2 class="k">What leaders can do now</h2><p class="what">Let AI prepare the entry while a person keeps the decision, with a record of who approved each one.</p></div></div>
       <div class="overview">
-        <div class="text"><h2 class="k">What I built</h2><p class="what">A Node MCP server that gives Claude read access to an accounting API and a guarded way to write. Every write is a preview, a person&#x27;s yes, a balance re-check and an audit log line that names who approved it. Tested against an accounting sandbox API.</p><dl class="facts"><dt>Status</dt><dd><strong>Working demo</strong>. Tested against an accounting sandbox; adapted from a connector in daily use on live financials</dd><dt>Built with</dt><dd>Node, MCP, Claude</dd><dt>Evidence</dt><dd>12 automated tests</dd></dl></div>
+        <div class="text"><dl class="facts"><dt>Status</dt><dd><strong>Working demo</strong>. Tested against an accounting sandbox; adapted from a connector in daily use on live financials</dd><dt>Built with</dt><dd>Node, MCP, Claude</dd><dt>Evidence</dt><dd>12 automated tests</dd></dl></div>
         <div class="exhibits"><a class="shot" href="assets/img/vis-audited-mcp-connector-01-write-guards.png"><span class="label">Exhibit 1</span><strong>Twelve write guards, all passing</strong><img src="assets/img/vis-audited-mcp-connector-01-write-guards.png" width="1372" height="560" loading="lazy" alt="Audited MCP Connector: Twelve write guards, all passing."><span class="src">Source: screenshot from the repo</span></a></div>
       </div>
       <div><h2 class="k">Design decisions</h2><ol class="decisions"><li><strong>Preview, then confirm.</strong> <span>No tool posts directly. The preview is written for the person who approves it.</span></li><li><strong>Balance re-check.</strong> <span>If the invoice changed between preview and confirm, nothing posts.</span></li><li><strong>Audit log.</strong> <span>Every posted write and every failed post is appended.</span></li></ol></div>
@@ -76,17 +77,12 @@
     </div>
   </div>
 </article>
-<nav class="pager" aria-label="Builds"><div class="wrap"><a class="prev" href="monthly-report-autopilot.html"><span class="label">Previous build</span><strong>Monthly Report Autopilot</strong></a><a class="all btn" href="index.html#work">All work</a><a class="next" href="workforce-cost-to-ledger.html"><span class="label">Next build</span><strong>Workforce Cost to Ledger</strong></a></div></nav>
+<nav class="pager" aria-label="Solutions"><div class="wrap"><a class="prev" href="monthly-report-autopilot.html"><span class="label">Previous solution</span><strong>Monthly Report Autopilot</strong></a><a class="all btn" href="index.html#work">All work</a><a class="next" href="workforce-cost-to-ledger.html"><span class="label">Next solution</span><strong>Workforce Cost to Ledger</strong></a></div></nav>
 <!-- /gen:build -->
 
 <section class="strip" aria-label="Contact">
   <div class="wrap">
     <p class="question">What's the decision standing between you and your next stage of growth?</p>
-    <ul class="contact">
-      <li><a class="btn solid" href="mailto:hello@andreakcook.com">Email</a></li>
-      <li><a class="btn" href="https://www.linkedin.com/in/andreakcook">LinkedIn</a></li>
-      <li><a class="btn" href="https://github.com/andreakcook">GitHub</a></li>
-    </ul>
   </div>
 </section>
 
@@ -95,7 +91,7 @@
 <!-- gen:foot -->
 <footer class="foot dark">
   <div class="wrap">
-    <p class="sig">Built by Andrea K. Cook.</p>
+    <p class="sig">Andrea K. Cook</p>
     <ul>
       <li><a href="mailto:hello@andreakcook.com">Email</a></li>
       <li><a href="https://www.linkedin.com/in/andreakcook">LinkedIn</a></li>
